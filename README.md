@@ -439,3 +439,4 @@ Graph + hybrid retrieval were added in Phase 2.4 (`docs/phase2_4_hybrid_graphrag
 Index issue messages are fixed per code and never include file names or paths. Details and limits:
 `docs/phase2_5_retrieval_api.md`. Still not implemented: LLM reasoning, agents.
 
+# VeriTrace
