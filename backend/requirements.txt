@@ -1,0 +1,23 @@
+# Runtime dependencies (pinned). Install: pip install -r requirements.txt
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+alembic==1.14.0
+pydantic==2.10.3
+pydantic-settings==2.6.1
+# Required by pydantic's EmailStr (email validation is NOT built into pydantic).
+email-validator==2.2.0
+python-dotenv==1.0.1
+# Password hashing: bcrypt used directly. passlib is intentionally NOT used -
+# passlib 1.7.4 is unmaintained and breaks with bcrypt>=4.1.
+bcrypt==4.2.1
+# JWT: PyJWT replaces python-jose (unmaintained, past CVEs).
+PyJWT==2.10.1
+python-multipart==0.0.20
+# Embeddings (Phase 2.1): local inference with a pretrained model; no training.
+# NOTE: on CPU-only hosts install torch from the CPU wheel index first
+# (pip install torch --index-url https://download.pytorch.org/whl/cpu) to avoid
+# pulling multi-GB CUDA packages.
+sentence-transformers==6.1.0
+# Persistent vector index (Phase 2.2). CPU build; exact (flat) search.
+faiss-cpu==1.15.1

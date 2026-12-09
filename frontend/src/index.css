@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-base-950; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-base-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-base-600 rounded-full; }
+}
+
+@layer components {
+  .panel {
+    @apply bg-base-850 border border-base-700 rounded-lg;
+  }
+  .panel-hover {
+    @apply transition-colors hover:border-accent-blue/40;
+  }
+}

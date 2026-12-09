@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2026-01-20T09:12:01",
+    "event_type": "login_success",
+    "host": "HOST-07",
+    "user": "asmith",
+    "source_ip": "10.0.0.42"
+  },
+  {
+    "timestamp": "2026-01-20T09:14:55",
+    "event_type": "process_creation",
+    "host": "HOST-07",
+    "user": "asmith",
+    "process_name": "powershell.exe",
+    "parent_process": "outlook.exe",
+    "command_line": "powershell -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA"
+  },
+  {
+    "timestamp": "2026-01-20T09:15:10",
+    "event_type": "network_connection",
+    "host": "HOST-07",
+    "user": "asmith",
+    "process_name": "powershell.exe",
+    "source_ip": "10.0.0.42",
+    "destination_ip": "198.51.100.99"
+  }
+]
