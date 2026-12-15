@@ -24,6 +24,8 @@ class EvidenceFileOut(BaseModel):
     records_rejected: int = 0
     parse_warnings: list[str] = []
     parse_rejections: list[ParseRejectionOut] = []
+    parser_version: str | None = None
+    duplicate_of_evidence_id: str | None = None
     uploaded_at: datetime
 
     model_config = {"from_attributes": True}

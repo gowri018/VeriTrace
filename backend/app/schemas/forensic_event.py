@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ForensicEventOut(BaseModel):
@@ -29,6 +29,9 @@ class ForensicEventOut(BaseModel):
     triage_reasons: list[str] = []
     matched_rules: list[str] = []
     rule_version: str | None = None
+    triage_verified: str = "UNREVIEWED"
+    triage_verified_note: str | None = None
+    triage_verified_at: datetime | None = None
     raw_event_id: str | None
     source_file: str | None
 
@@ -39,3 +42,8 @@ class ForensicEventDetail(ForensicEventOut):
     """Adds the raw, unmodified original record for the Raw Evidence view,
     completing provenance: normalized event -> evidence file -> source record."""
     raw_event: dict | None = None
+
+
+class EventTriageVerifyRequest(BaseModel):
+    triage_verified: str = Field(pattern="^(UNREVIEWED|CONFIRMED|FALSE_POSITIVE|NEEDS_REVIEW)$")
+    triage_verified_note: str | None = Field(default=None, max_length=2000)

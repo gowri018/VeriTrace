@@ -1,5 +1,8 @@
 import logging
+import threading
+import time
 import uuid
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
@@ -10,10 +13,24 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.base import BaseHTTPMiddleware
 
-from app.api import auth, dashboard, evidence, hybrid_retrieval, investigations, retrieval, semantic_search, vector_index
+from app.api import (
+    agents,
+    auth,
+    dashboard,
+    evaluation,
+    evidence,
+    hybrid_retrieval,
+    investigations,
+    retrieval,
+    semantic_search,
+    system,
+    vector_index,
+    verification,
+)
+from app.api.system import compute_readiness
 from app.core.config import get_settings
 from app.core.logging import configure_logging
-from app.database import engine
+from app.database import SessionLocal, engine
 from app.db_migrations import check_schema_is_current
 
 settings = get_settings()
@@ -26,14 +43,14 @@ async def lifespan(_app: FastAPI):
     # Fail fast (without touching data) if migrations haven't been applied.
     check_schema_is_current(engine)
     settings.upload_path.mkdir(parents=True, exist_ok=True)
-    logger.info("VeriTrace API started (environment=%s)", settings.environment)
+    logger.info("TRACE API started (environment=%s)", settings.environment)
     yield
 
 
 app = FastAPI(
     title=settings.app_name,
-    description="Verifiable Multi-Agent GraphRAG Framework for Explainable Digital Forensic Triage - Phase 1 API",
-    version="0.1.0",
+    description="TRACE: Provenance-Aware Multi-Agent GraphRAG & Formal Verification Framework for Digital Forensic Investigation",
+    version="0.3.0",
     lifespan=lifespan,
     # Interactive docs are disabled in production.
     docs_url=None if settings.is_production else "/docs",
@@ -70,6 +87,40 @@ class RequestIDMiddleware(BaseHTTPMiddleware):
         return response
 
 
+class RateLimitMiddleware(BaseHTTPMiddleware):
+    """Per-client sliding-window request throttling for API endpoints."""
+
+    def __init__(self, app):
+        super().__init__(app)
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+        self._lock = threading.Lock()
+
+    async def dispatch(self, request: Request, call_next):
+        cfg = get_settings()
+        limit = cfg.rate_limit_per_minute
+        path = request.url.path
+        enforce = limit > 0 and (
+            cfg.environment != "test" or request.headers.get("x-enforce-rate-limit") == "1"
+        )
+        if enforce and not path.startswith(("/health", "/healthz", "/readyz", "/docs", "/openapi")):
+            client_ip = request.client.host if request.client else "unknown"
+            now = time.monotonic()
+            cutoff = now - 60.0
+            with self._lock:
+                bucket = self._hits[client_ip]
+                while bucket and bucket[0] < cutoff:
+                    bucket.popleft()
+                if len(bucket) >= limit:
+                    return JSONResponse(
+                        status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                        content={"detail": "Rate limit exceeded. Retry shortly."},
+                        headers={"Retry-After": "60"},
+                    )
+                bucket.append(now)
+        return await call_next(request)
+
+
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(RequestIDMiddleware)
 
 # Explicit origins only (CORS_ORIGINS). Auth uses a Bearer header, not cookies,
@@ -113,8 +164,20 @@ def root():
 
 
 @app.get("/health")
+@app.get("/healthz")
 def health():
     return {"status": "healthy"}
+
+
+@app.get("/readyz")
+def readyz():
+    db = SessionLocal()
+    try:
+        st = compute_readiness(db)
+    finally:
+        db.close()
+    code = status.HTTP_200_OK if st.status == "ready" else status.HTTP_503_SERVICE_UNAVAILABLE
+    return JSONResponse(status_code=code, content=st.model_dump())
 
 
 app.include_router(auth.router, prefix=settings.api_prefix)
@@ -125,3 +188,7 @@ app.include_router(vector_index.router, prefix=settings.api_prefix)
 app.include_router(semantic_search.router, prefix=settings.api_prefix)
 app.include_router(hybrid_retrieval.router, prefix=settings.api_prefix)
 app.include_router(retrieval.router, prefix=settings.api_prefix)
+app.include_router(agents.router, prefix=settings.api_prefix)
+app.include_router(verification.router, prefix=settings.api_prefix)
+app.include_router(evaluation.router, prefix=settings.api_prefix)
+app.include_router(system.router, prefix=settings.api_prefix)

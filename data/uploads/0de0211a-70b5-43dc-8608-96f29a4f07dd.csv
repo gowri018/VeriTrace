@@ -1,0 +1,30 @@
+timestamp,event_type,host,user,process_name,source_ip,destination_ip,destination_port,protocol,domain,command_line,log_source
+2026-04-08T17:30:00Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:31:50Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:33:40Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:35:30Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:37:20Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:39:10Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:41:00Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:42:50Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:44:40Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:46:30Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:48:20Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:50:10Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:52:00Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:53:50Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:55:40Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:57:30Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T17:59:20Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:01:10Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:03:00Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:04:50Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:06:40Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:08:30Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:10:20Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:12:10Z,network_connection,HOST-EXEC-09,admin_rpatel,chrome.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T18:14:00Z,network_connection,HOST-EXEC-09,admin_rpatel,wuauclt.exe,10.10.2.5,13.107.4.50,443,tcp,windowsupdate.microsoft.com,,edge_proxy
+2026-04-08T19:01:20Z,network_connection,HOST-EXEC-09,dkumar,powershell.exe,10.10.8.41,198.51.100.140,443,tcp,storage-sync.example,PUT /q4_bundle.zip (48.2 MB),edge_proxy
+2026-04-08T19:03:05Z,network_connection,HOST-EXEC-09,dkumar,powershell.exe,10.10.8.41,198.51.100.140,443,tcp,storage-sync.example,PUT /customer_ledger.zip (19.4 MB),edge_proxy
+2026-04-08T19:04:00Z,network_connection,HOST-EXEC-09,dkumar,powershell.exe,10.10.8.41,198.51.100.140,443,tcp,storage-sync.example,PUT /ma_targets_2026.zip (12.8 MB),edge_proxy
+2026-04-08T19:05:05Z,network_connection,HOST-EXEC-09,dkumar,powershell.exe,10.10.8.41,198.51.100.140,443,tcp,storage-sync.example,PUT /board_slides_export.zip (31.1 MB),edge_proxy

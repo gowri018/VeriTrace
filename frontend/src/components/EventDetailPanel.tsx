@@ -1,7 +1,7 @@
-import { Code2, X } from "lucide-react";
+import { CheckCircle2, Code2, HelpCircle, ShieldOff, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import * as apiService from "../services/api";
-import type { ForensicEventDetail } from "../types";
+import type { ForensicEvent, ForensicEventDetail, TriageVerifiedStatus } from "../types";
 import ErrorState from "./ErrorState";
 import LoadingState from "./LoadingState";
 import SeverityBadge from "./SeverityBadge";
@@ -10,6 +10,7 @@ interface Props {
   investigationId: string;
   eventId: string;
   onClose: () => void;
+  onTriageUpdated?: (updated: ForensicEvent) => void;
 }
 
 const FIELD_LABELS: [keyof ForensicEventDetail, string][] = [
@@ -31,17 +32,45 @@ const FIELD_LABELS: [keyof ForensicEventDetail, string][] = [
   ["log_source", "Log Source"],
 ];
 
-export default function EventDetailPanel({ investigationId, eventId, onClose }: Props) {
+export default function EventDetailPanel({ investigationId, eventId, onClose, onTriageUpdated }: Props) {
   const [event, setEvent] = useState<ForensicEventDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showRaw, setShowRaw] = useState(false);
+  const [triageNote, setTriageNote] = useState("");
+  const [savingTriage, setSavingTriage] = useState(false);
+  const [triageError, setTriageError] = useState<string | null>(null);
 
   const load = () => {
     setError(null);
     setEvent(null);
-    apiService.getEventDetail(investigationId, eventId).then(setEvent).catch((e) => setError(e.message));
+    setTriageError(null);
+    apiService
+      .getEventDetail(investigationId, eventId)
+      .then((ev) => {
+        setEvent(ev);
+        setTriageNote(ev.triage_verified_note ?? "");
+      })
+      .catch((e) => setError(e.message));
   };
   useEffect(load, [investigationId, eventId]);
+
+  async function handleTriageVerify(status: TriageVerifiedStatus) {
+    if (!event) return;
+    setSavingTriage(true);
+    setTriageError(null);
+    try {
+      const updated = await apiService.verifyEventTriage(investigationId, eventId, {
+        triage_verified: status,
+        triage_verified_note: triageNote.trim() || undefined,
+      });
+      setEvent({ ...event, ...updated });
+      onTriageUpdated?.(updated);
+    } catch (e) {
+      setTriageError((e as Error).message);
+    } finally {
+      setSavingTriage(false);
+    }
+  }
 
   return (
     <div className="fixed inset-0 bg-black/50 z-40 flex justify-end" onClick={onClose}>
@@ -91,9 +120,9 @@ export default function EventDetailPanel({ investigationId, eventId, onClose }: 
 
             {event.triage_reasons.length > 0 && (
               <div>
-                <p className="text-xs text-slate-500 mb-2 uppercase tracking-wide">Rule-Based Initial Triage</p>
-                <p className="text-[11px] text-slate-600 mb-2">
-                  Initial forensic prioritization score, not statistically calibrated{event.rule_version ? ` — rule set ${event.rule_version}` : ""}.
+                <p className="text-xs text-slate-400 mb-2 uppercase tracking-wide">Telemetry Risk Indicators</p>
+                <p className="text-[11px] text-slate-500 mb-2">
+                  Initial forensic prioritization heuristic, not statistically calibrated{event.rule_version ? ` — pattern set ${event.rule_version}` : ""}.
                 </p>
                 <ul className="space-y-1.5">
                   {event.triage_reasons.map((r, i) => (
@@ -113,6 +142,67 @@ export default function EventDetailPanel({ investigationId, eventId, onClose }: 
                 )}
               </div>
             )}
+
+            <div className="p-3.5 rounded-2xl bg-base-800/60 border border-slate-700/60 space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-xs text-slate-300 font-medium uppercase tracking-wide">Human Triage Verification</p>
+                <span
+                  className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${
+                    event.triage_verified === "CONFIRMED"
+                      ? "bg-sky-500/15 text-sky-300 border-sky-400/35"
+                      : event.triage_verified === "NEEDS_REVIEW"
+                      ? "bg-amber-500/15 text-amber-300 border-amber-400/35"
+                      : event.triage_verified === "FALSE_POSITIVE"
+                      ? "bg-slate-700/50 text-slate-300 border-slate-600/60"
+                      : "bg-base-900 text-slate-500 border-slate-700/50"
+                  }`}
+                >
+                  {event.triage_verified ?? "UNREVIEWED"}
+                </span>
+              </div>
+              {event.triage_verified_at && (
+                <p className="text-[11px] text-slate-500">
+                  Last reviewed {new Date(event.triage_verified_at).toLocaleString()}
+                </p>
+              )}
+              {triageError && (
+                <p className="text-xs text-status-critical bg-status-critical/10 border border-status-critical/25 rounded-lg px-2.5 py-1.5">
+                  {triageError}
+                </p>
+              )}
+              <input
+                value={triageNote}
+                onChange={(e) => setTriageNote(e.target.value)}
+                placeholder="Verification rationale or analyst note (optional)..."
+                className="input-curvy w-full text-xs"
+              />
+              <div className="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  disabled={savingTriage}
+                  onClick={() => handleTriageVerify("CONFIRMED")}
+                  className="flex items-center justify-center gap-1 text-[11px] font-medium px-2 py-1.5 rounded-xl border border-sky-400/35 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25 disabled:opacity-50 transition-colors"
+                >
+                  <CheckCircle2 size={12} /> Confirm
+                </button>
+                <button
+                  type="button"
+                  disabled={savingTriage}
+                  onClick={() => handleTriageVerify("NEEDS_REVIEW")}
+                  className="flex items-center justify-center gap-1 text-[11px] font-medium px-2 py-1.5 rounded-xl border border-amber-400/35 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 disabled:opacity-50 transition-colors"
+                >
+                  <HelpCircle size={12} /> Review
+                </button>
+                <button
+                  type="button"
+                  disabled={savingTriage}
+                  onClick={() => handleTriageVerify("FALSE_POSITIVE")}
+                  className="flex items-center justify-center gap-1 text-[11px] font-medium px-2 py-1.5 rounded-xl border border-slate-600/60 bg-slate-700/30 text-slate-300 hover:bg-slate-700/50 disabled:opacity-50 transition-colors"
+                >
+                  <ShieldOff size={12} /> False Pos.
+                </button>
+              </div>
+            </div>
 
             <div>
               <p className="text-xs text-slate-500 mb-2 uppercase tracking-wide">Provenance</p>

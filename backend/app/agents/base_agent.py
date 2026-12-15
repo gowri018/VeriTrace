@@ -1,14 +1,17 @@
 """
-FUTURE INTEGRATION POINT - not implemented in Phase 1.
+Shared Agent Interface & State Definition (Phase 3).
 
-Defines the shared interface every investigation agent (evidence, timeline,
-threat, graph, MITRE, verification) will implement once the multi-agent
-orchestration layer (Phase 5, LangGraph-based) is built. Agents must never
-fabricate findings - every claim they produce has to cite concrete
-evidence_ids so it can be checked against the verification module.
+Defines `InvestigationState` (the controlled state-machine payload passed across
+orchestrator nodes) and `BaseAgent` / `AgentResult`.
 """
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from typing import Any
+
+from app.agents.tools import AgentToolRegistry
+from app.llm.base import BaseLLMProvider
 
 
 @dataclass
@@ -17,14 +20,46 @@ class AgentResult:
     claims: list[str] = field(default_factory=list)
     evidence_ids: list[str] = field(default_factory=list)
     confidence: float = 0.0
+    payload: dict[str, Any] = field(default_factory=dict)
+    errors: list[str] = field(default_factory=list)
+
+
+@dataclass
+class InvestigationState:
+    """Controlled state-machine representation passed sequentially through the Phase 3 orchestrator."""
+
+    query: str
+    investigation_id: str
+    retrieved_evidence: list[dict[str, Any]] = field(default_factory=list)
+    evidence_sources: list[dict[str, Any]] = field(default_factory=list)
+    entities: list[dict[str, Any]] = field(default_factory=list)
+    relationships: list[dict[str, Any]] = field(default_factory=list)
+    timeline: list[dict[str, Any]] = field(default_factory=list)
+    timeline_sequences: list[dict[str, Any]] = field(default_factory=list)
+    timeline_gaps: list[dict[str, Any]] = field(default_factory=list)
+    focused_event_ids: list[str] = field(default_factory=list)
+    query_intents: list[str] = field(default_factory=list)
+    is_benign_query: bool = False
+    query_scope_reason: str = ""
+    attack_paths: list[dict[str, Any]] = field(default_factory=list)
+    graph_insights: dict[str, Any] = field(default_factory=dict)
+    threat_hypotheses: list[dict[str, Any]] = field(default_factory=list)
+    mitre_mappings: list[dict[str, Any]] = field(default_factory=list)
+    agent_outputs: dict[str, dict[str, Any]] = field(default_factory=dict)
+    findings: list[dict[str, Any]] = field(default_factory=list)
+    insufficient_evidence: bool = False
+    errors: list[str] = field(default_factory=list)
 
 
 class BaseAgent(ABC):
     name: str = "base_agent"
 
     @abstractmethod
-    def run(self, investigation_id: str) -> AgentResult:
-        """TODO(Phase 5): implement with LangGraph + LLM reasoning over the
-        knowledge graph and vector retrieval layer. Must raise
-        NotImplementedError until then - do not return fabricated results."""
-        raise NotImplementedError(f"{self.name} is a Phase 1 placeholder and is not yet implemented")
+    def run(
+        self,
+        state: InvestigationState,
+        tools: AgentToolRegistry,
+        llm: BaseLLMProvider,
+    ) -> AgentResult:
+        """Execute this specialized forensic agent using only controlled `tools` and `llm`."""
+        ...

@@ -3,17 +3,42 @@
 @tailwind utilities;
 
 @layer base {
-  html { @apply bg-base-950; }
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { @apply bg-base-900; }
-  ::-webkit-scrollbar-thumb { @apply bg-base-600 rounded-full; }
+  html {
+    @apply bg-base-950 text-slate-100 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse 75% 50% at 85% -10%, rgba(99, 102, 241, 0.11), transparent 58%),
+      radial-gradient(ellipse 65% 45% at 10% 105%, rgba(56, 189, 248, 0.08), transparent 58%);
+    background-attachment: fixed;
+  }
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700/60 rounded-full hover:bg-indigo-400/50 transition-colors;
+  }
 }
 
 @layer components {
   .panel {
-    @apply bg-base-850 border border-base-700 rounded-lg;
+    @apply bg-base-900/75 backdrop-blur-xl border border-slate-700/45 rounded-2xl shadow-glass;
   }
   .panel-hover {
-    @apply transition-colors hover:border-accent-blue/40;
+    @apply transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-base-850/90 hover:shadow-indigoGlow;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-sky-500 hover:from-indigo-400 hover:to-sky-400 text-white font-semibold text-xs px-4 py-2 shadow-md shadow-indigo-950/50 transition-all duration-200 active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-700/70 bg-base-850/80 hover:bg-base-800 hover:border-sky-400/50 text-slate-200 font-medium text-xs px-3.5 py-2 transition-all duration-200 disabled:opacity-50;
+  }
+  .input-curvy {
+    @apply bg-base-950/85 border border-slate-700/60 rounded-2xl px-3.5 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/15 transition-all;
   }
 }

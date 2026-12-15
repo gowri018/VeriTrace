@@ -39,6 +39,7 @@ from app.database import get_db
 from app.models.user import User
 from app.schemas.retrieval_api import RetrievalErrorBody, RetrievalSearchRequest, RetrievalSearchResponse
 from app.services.embedding_service import EmbeddingError, EmbeddingModelLoadError, EmbeddingService
+from app.services.retrieval.graphrag_context import GraphRAGContext, GraphRAGContextBuilder, GraphRAGContextRequest
 from app.services.retrieval.hybrid_retriever import HybridRetrievalUnavailableError
 from app.services.retrieval.search_service import (
     InvestigationAccessDeniedError,
@@ -57,6 +58,10 @@ router = APIRouter(prefix="/investigations/{investigation_id}/retrieval", tags=[
 def get_retrieval_search_service() -> RetrievalSearchService:
     """Overridable dependency (tests substitute a service built with test settings)."""
     return RetrievalSearchService()
+
+
+def get_graphrag_context_builder() -> GraphRAGContextBuilder:
+    return GraphRAGContextBuilder()
 
 
 def _fail(status: int, code: str, message: str, **extra) -> HTTPException:
@@ -163,4 +168,54 @@ def retrieval_search(
         raise _fail(500, "embedding_failed", safe_message("embedding_failed"))
     except IsolationViolationError:
         logger.exception("Retrieval isolation violation (investigation_id=%s)", investigation_id)
+        raise _fail(500, "isolation_violation", "Retrieval was aborted because it referenced records outside the investigation")
+
+
+@router.post(
+    "/context",
+    response_model=GraphRAGContext,
+    summary="Build grounded GraphRAG context for an investigation query",
+    responses=_ERRORS,
+)
+def retrieval_context(
+    investigation_id: str,
+    body: GraphRAGContextRequest,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+    embedder: EmbeddingService = Depends(get_embedder),
+    builder: GraphRAGContextBuilder = Depends(get_graphrag_context_builder),
+):
+    """Construct grounded GraphRAG context (evidence, entities, relationships, timeline, attack_paths, provenance).
+    Never fabricates a natural-language answer."""
+    try:
+        return builder.build(
+            db,
+            investigation_id,
+            body.query,
+            requester_id=user.id,
+            embedder=embedder,
+            top_k=body.top_k,
+            min_score=body.min_score,
+            graph_max_depth=body.graph_max_depth,
+        )
+    except ValidationError:
+        raise _fail(404, "investigation_not_found", "Investigation not found")
+    except InvestigationNotFoundError:
+        raise _fail(404, "investigation_not_found", "Investigation not found")
+    except InvestigationAccessDeniedError:
+        raise _fail(403, "investigation_access_denied", "You do not have access to this investigation")
+    except HybridRetrievalUnavailableError as exc:
+        logger.warning("GraphRAG context unavailable (investigation_id=%s): %s", investigation_id, exc)
+        sem_reason, graph_reason = exc.semantic.reason, exc.graph.reason
+        raise _fail(
+            409,
+            "retrieval_unavailable",
+            f"Neither retrieval leg could search this investigation (semantic: {sem_reason or exc.semantic.status}; "
+            f"graph: {graph_reason or exc.graph.status}).",
+            semantic={"status": exc.semantic.status, "reason": sem_reason, "message": safe_message(sem_reason)},
+            graph={"status": exc.graph.status, "reason": graph_reason},
+            hint="Ingest evidence, then build the vector index: POST .../vector-index/build",
+        )
+    except IsolationViolationError:
+        logger.exception("GraphRAG context isolation violation (investigation_id=%s)", investigation_id)
         raise _fail(500, "isolation_violation", "Retrieval was aborted because it referenced records outside the investigation")

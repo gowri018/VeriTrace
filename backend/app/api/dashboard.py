@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.database import get_db
 from app.models.evidence_file import EvidenceFile
+from app.models.finding import Finding
 from app.models.forensic_event import ForensicEvent
 from app.models.investigation import Investigation
 from app.models.user import User
@@ -27,6 +28,18 @@ def get_dashboard_summary(db: Session = Depends(get_db), user: User = Depends(ge
     evidence_items = db.execute(
         select(func.count(EvidenceFile.id)).where(EvidenceFile.investigation_id.in_(own_ids))
     ).scalar_one()
+    failed_evidence_files = db.execute(
+        select(func.count(EvidenceFile.id)).where(
+            EvidenceFile.investigation_id.in_(own_ids),
+            EvidenceFile.parse_status == "failed",
+        )
+    ).scalar_one()
+    unresolved_findings = db.execute(
+        select(func.count(Finding.id)).where(
+            Finding.investigation_id.in_(own_ids),
+            Finding.analyst_disposition == "UNREVIEWED",
+        )
+    ).scalar_one()
 
     active_investigations = sum(1 for s in statuses if s in ("New", "Investigating"))
     suspicious_events = sum(1 for sev, _ in events if sev in ("medium", "high", "critical"))
@@ -44,8 +57,10 @@ def get_dashboard_summary(db: Session = Depends(get_db), user: User = Depends(ge
     return DashboardSummary(
         active_investigations=active_investigations,
         evidence_items=evidence_items,
+        failed_evidence_files=failed_evidence_files,
         suspicious_events=suspicious_events,
         critical_findings=critical_findings,
+        unresolved_findings=unresolved_findings,
         severity_distribution=dist,
         activity=activity,
     )

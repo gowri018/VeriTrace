@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint
+from sqlalchemy import JSON, CheckConstraint, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -34,6 +34,13 @@ class Investigation(Base):
     status: Mapped[str] = mapped_column(String(50), nullable=False, default="New")
     risk_level: Mapped[str] = mapped_column(String(20), nullable=False, default="informational")
     description: Mapped[str | None] = mapped_column(String(2000), nullable=True)
+
+    # Non-evidence investigation scoping & analyst context
+    incident_start: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    incident_end: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    timezone: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    investigation_question: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    tags: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
 
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow, onupdate=utcnow)

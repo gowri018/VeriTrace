@@ -22,7 +22,7 @@ def test_required_tables_exist_and_schema_check_passes():
     tables = set(inspect(engine).get_table_names())
     assert {"users", "investigations", "evidence_files", "forensic_events", "entities", "relationships"} <= tables
     check_schema_is_current(engine)  # must not raise
-    assert get_head_revision() == "0004"
+    assert get_head_revision() == "0009"
 
 
 def test_schema_check_fails_on_unmigrated_database(tmp_path):

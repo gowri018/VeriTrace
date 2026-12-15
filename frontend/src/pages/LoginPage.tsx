@@ -29,45 +29,52 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-base-950 px-4">
-      <div className="w-full max-w-sm">
-        <div className="flex items-center gap-2 justify-center mb-8">
-          <Activity size={22} className="text-accent-cyan" />
-          <span className="text-lg font-semibold text-slate-100 tracking-tight">VeriTrace</span>
+      <div className="w-full max-w-md">
+        <div className="flex items-center gap-3 justify-center mb-8">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-sky-400/20 border border-sky-400/35 flex items-center justify-center shadow-indigoGlow">
+            <Activity size={22} className="text-sky-300" />
+          </div>
+          <div>
+            <span className="text-2xl font-bold text-slate-50 tracking-tight block leading-none">TRACE</span>
+            <span className="text-[11px] text-slate-400 mt-1 block">
+              An Agentic Graph-Based Framework for Unified Security Investigation
+            </span>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="panel p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="panel p-8 rounded-3xl space-y-5">
           <div>
-            <h1 className="text-sm font-medium text-slate-200">Analyst Sign In</h1>
-            <p className="text-xs text-slate-500 mt-0.5">Digital forensic investigation console</p>
+            <h1 className="text-base font-semibold text-slate-50">Analyst Sign In</h1>
+            <p className="text-xs text-slate-400 mt-1">Evidence-grounded multi-agent investigation console</p>
           </div>
 
           {error && (
-            <div className="text-xs text-status-critical bg-status-critical/10 border border-status-critical/25 rounded px-3 py-2">
+            <div className="text-xs text-red-300 bg-red-500/10 border border-red-500/30 rounded-2xl px-4 py-2.5">
               {error}
             </div>
           )}
 
-          <div className="space-y-1">
-            <label className="text-xs text-slate-400">Email</label>
+          <div className="space-y-1.5">
+            <label className="text-xs text-slate-300 font-medium">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-base-900 border border-base-700 rounded px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-accent-blue/50"
+              className="input-curvy w-full py-2.5 text-sm"
               placeholder="you@organization.com"
               autoComplete="username"
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs text-slate-400">Password</label>
+          <div className="space-y-1.5">
+            <label className="text-xs text-slate-300 font-medium">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-base-900 border border-base-700 rounded px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-accent-blue/50"
+              className="input-curvy w-full py-2.5 text-sm"
               placeholder="••••••••"
               autoComplete="current-password"
             />
@@ -76,7 +83,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-accent-blue/90 hover:bg-accent-blue text-white text-sm font-medium rounded py-2 flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+            className="btn-primary w-full py-2.5 text-sm mt-2"
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
             Sign In

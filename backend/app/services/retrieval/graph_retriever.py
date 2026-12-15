@@ -53,13 +53,15 @@ from sqlalchemy import String, case, cast, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, get_settings
+from app.graph import queries as graph_queries
+from app.graph.entity_service import extract_domain as _extract_domain, extract_session_id as _extract_session_id, has_encoded_command
 from app.graph.graph_service import _CASE_INSENSITIVE_ENTITY_TYPES, _ENTITY_EVENT_COLUMNS, build_investigation_graph
 from app.models.entity import Entity
 from app.models.evidence_file import EvidenceFile
 from app.models.forensic_event import ForensicEvent
 from app.models.investigation import Investigation
 from app.models.relationship import Relationship
-from app.schemas.graph import InvestigationGraph
+from app.schemas.graph import AttackPathOut, InvestigationGraph
 from app.schemas.hybrid_retrieval import (
     MAX_GRAPH_DEPTH_HARD_LIMIT,
     EntityRef,
@@ -76,7 +78,6 @@ from app.schemas.hybrid_retrieval import (
     RelationshipRef,
 )
 from app.schemas.vector_document import SOURCE_TYPE_EVENT, SOURCE_TYPE_RELATIONSHIP
-from app.services.entity_service import _extract_domain, _extract_session_id  # Phase 1's own extractors
 from app.services.retrieval.query_entities import resolve_query_entities
 from app.services.retrieval.scoring import GraphScoringConfig, graph_path_score
 from app.services.retrieval.semantic_retriever import InvestigationAccessDeniedError, InvestigationNotFoundError
@@ -213,6 +214,65 @@ class GraphRetriever:
             neighbor_ids.add(e.target)
         nodes = [n for n in graph.nodes if n.id in neighbor_ids]
         return InvestigationGraph(investigation_id=investigation_id, nodes=nodes, edges=edges)
+
+    # ------------------------------------------------------------------ #
+    # Module 6 structured graph queries (with ownership enforcement)
+    # ------------------------------------------------------------------ #
+    def find_events_related_to(
+        self, db: Session, investigation_id: str, entity_name: str, *, requester_id: str
+    ) -> list[ForensicEvent]:
+        self._authorize(db, investigation_id, requester_id)
+        entity = graph_queries.find_entity(db, investigation_id, name=entity_name)
+        if entity is None:
+            return []
+        return graph_queries.find_events_associated_with_entity(db, investigation_id, entity.id)
+
+    def find_processes_executed_by(
+        self, db: Session, investigation_id: str, user_name: str, *, requester_id: str
+    ) -> list[Entity]:
+        self._authorize(db, investigation_id, requester_id)
+        return graph_queries.find_processes_executed_by_user(db, investigation_id, user_name)
+
+    def find_processes_spawned_by(
+        self, db: Session, investigation_id: str, process_name: str, *, requester_id: str
+    ) -> list[Entity]:
+        self._authorize(db, investigation_id, requester_id)
+        return graph_queries.find_processes_spawned_by(db, investigation_id, process_name)
+
+    def find_network_connections_for_process(
+        self, db: Session, investigation_id: str, process_name: str, *, requester_id: str
+    ):
+        self._authorize(db, investigation_id, requester_id)
+        return graph_queries.find_network_connections_for_process(db, investigation_id, process_name)
+
+    def find_paths_between(
+        self,
+        db: Session,
+        investigation_id: str,
+        source_name: str,
+        target_name: str,
+        *,
+        requester_id: str,
+        max_depth: int = 6,
+    ) -> list[AttackPathOut]:
+        self._authorize(db, investigation_id, requester_id)
+        return graph_queries.find_paths_between_entities(
+            db, investigation_id, source_name, target_name, max_depth=max_depth
+        )
+
+    def find_events_surrounding_process(
+        self,
+        db: Session,
+        investigation_id: str,
+        process_name: str,
+        *,
+        requester_id: str,
+        window_minutes: int = 15,
+    ) -> list[ForensicEvent]:
+        self._authorize(db, investigation_id, requester_id)
+        return graph_queries.find_events_surrounding_process(
+            db, investigation_id, process_name, window_minutes=window_minutes
+        )
 
     # ------------------------------------------------------------------ #
     # Phase 2.4 retrieval
@@ -363,6 +423,13 @@ class GraphRetriever:
                 return _extract_session_id(e.raw_event) == name
 
             return cast(ForensicEvent.raw_event, String).icontains(name, autoescape=True), has_session
+        if entity.entity_type == "event":
+            if name == "Encoded Command":
+                def has_enc(e: ForensicEvent) -> bool:
+                    return has_encoded_command(e.command_line)
+
+                return ForensicEvent.command_line.is_not(None), has_enc
+            return ForensicEvent.event_type == name, None
         return None, None
 
     # ---- depth >= 1 ------------------------------------------------------------------------------

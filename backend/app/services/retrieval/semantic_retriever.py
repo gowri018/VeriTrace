@@ -82,9 +82,53 @@ class _Hit:
 
 
 class SemanticRetriever:
-    def __init__(self, index_service: VectorIndexService | None = None, settings: Settings | None = None):
+    def __init__(self, index_service: VectorIndexService | None = None, settings: Settings | None = None, vector_store=None):
         self._index = index_service or VectorIndexService()
         self._settings = settings
+        self._vector_store = vector_store
+
+    @property
+    def vector_store(self):
+        if self._vector_store is None:
+            from app.services.retrieval.vector_store import FAISSVectorStore
+
+            self._vector_store = FAISSVectorStore(
+                index_service=self._index,
+                retriever=self,
+                settings=self._settings,
+            )
+        return self._vector_store
+
+    def index_evidence(
+        self, db: Session, investigation_id: str, embedder: EmbeddingService, *, rebuild: bool = False
+    ):
+        return self.vector_store.index_evidence(db, investigation_id, embedder, rebuild=rebuild)
+
+    def search_evidence(
+        self, db: Session, request: SemanticSearchRequest, *, requester_id: str, embedder: EmbeddingService
+    ) -> SemanticSearchResponse:
+        return self.search(db, request, requester_id=requester_id, embedder=embedder)
+
+    def retrieve_top_k_evidence(
+        self,
+        db: Session,
+        investigation_id: str,
+        query: str,
+        *,
+        requester_id: str,
+        embedder: EmbeddingService,
+        top_k: int = 10,
+        min_score: float | None = None,
+    ) -> list[SemanticSearchResult]:
+        return self.vector_store.retrieve_top_k_evidence(
+            db,
+            investigation_id,
+            query,
+            requester_id=requester_id,
+            embedder=embedder,
+            top_k=top_k,
+            min_score=min_score,
+        )
 
     @property
     def settings(self) -> Settings:

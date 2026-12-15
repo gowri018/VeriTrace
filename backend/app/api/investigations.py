@@ -11,16 +11,28 @@ from sqlalchemy.sql import Select
 from app.api.deps import get_current_user, get_owned_investigation
 from app.core.config import get_settings
 from app.database import get_db
-from app.graph.graph_service import build_investigation_graph
+from app.graph import queries as graph_queries
+from app.graph.entity_service import normalize_entity_type
+from app.graph.graph_service import _entity_event_stats, _events_for_entity, build_investigation_graph, get_graph_backend
 from app.models.constants import INVESTIGATION_STATUSES, SEVERITIES
+from app.models.entity import Entity
 from app.models.evidence_file import EvidenceFile
 from app.models.forensic_event import ForensicEvent
 from app.models.investigation import Investigation
+from app.models.relationship import Relationship
 from app.models.user import User
 from app.schemas.evidence import EvidenceFileOut, EvidenceUploadResult
-from app.schemas.forensic_event import ForensicEventDetail, ForensicEventOut
-from app.schemas.graph import InvestigationGraph
+from app.schemas.forensic_event import EventTriageVerifyRequest, ForensicEventDetail, ForensicEventOut
+from app.schemas.graph import (
+    AttackPathOut,
+    EntityDetailOut,
+    EntityEventSummary,
+    EntityOut,
+    InvestigationGraph,
+    RelationshipViewOut,
+)
 from app.schemas.investigation import InvestigationCreate, InvestigationOut, InvestigationUpdate
+from app.services.audit_service import record_audit_event
 from app.services.evidence_service import EvidenceValidationError, ingest_evidence_file
 
 router = APIRouter(prefix="/investigations", tags=["investigations"])
@@ -59,6 +71,11 @@ def _serialize(db: Session, investigations: list[Investigation]) -> list[Investi
             host=inv.host,
             analyst=inv.analyst,
             description=inv.description,
+            incident_start=inv.incident_start,
+            incident_end=inv.incident_end,
+            timezone=inv.timezone,
+            investigation_question=inv.investigation_question,
+            tags=list(inv.tags or []),
             status=inv.status,
             risk_level=inv.risk_level,
             evidence_count=evidence_counts.get(inv.id, 0),
@@ -101,11 +118,26 @@ def create_investigation(
         host=payload.host,
         analyst=payload.analyst,
         description=payload.description,
+        incident_start=payload.incident_start,
+        incident_end=payload.incident_end,
+        timezone=payload.timezone,
+        investigation_question=payload.investigation_question,
+        tags=list(payload.tags or []),
         status="New",
         risk_level="informational",
     )
     db.add(inv)
     try:
+        db.flush()
+        record_audit_event(
+            db,
+            action="investigation.create",
+            target_type="investigation",
+            target_id=inv.id,
+            actor_user=user,
+            investigation_id=inv.id,
+            details={"case_id": case_id},
+        )
         db.commit()
     except IntegrityError as exc:
         db.rollback()
@@ -317,7 +349,213 @@ def get_timeline(
 
 @router.get("/{investigation_id}/graph", response_model=InvestigationGraph)
 def get_graph(db: Session = Depends(get_db), inv: Investigation = Depends(get_owned_investigation)):
-    return build_investigation_graph(db, inv.id)
+    backend = get_graph_backend()
+    return build_investigation_graph(db, inv.id, backend_name=backend.backend_name)
+
+
+@router.get("/{investigation_id}/graph/paths", response_model=list[AttackPathOut])
+def get_graph_paths(
+    source_entity_id: str | None = Query(default=None),
+    target_entity_id: str | None = Query(default=None),
+    max_depth: int = Query(default=8, ge=1, le=10),
+    db: Session = Depends(get_db),
+    inv: Investigation = Depends(get_owned_investigation),
+):
+    if source_entity_id and target_entity_id:
+        return graph_queries.find_path(
+            db, inv.id, source_entity_id, target_entity_id, max_depth=max_depth
+        )
+    return graph_queries.find_attack_path(
+        db,
+        inv.id,
+        start_entity_id=source_entity_id,
+        target_entity_id=target_entity_id,
+        max_depth=max_depth,
+    )
+
+
+def _to_entity_out(db: Session, investigation_id: str, entity: Entity) -> EntityOut:
+    event_count, max_sev, max_risk, ev_ids, _ = _entity_event_stats(db, investigation_id, entity)
+    return EntityOut(
+        id=entity.id,
+        investigation_id=entity.investigation_id,
+        entity_type=entity.entity_type,
+        name=entity.name,
+        first_seen=entity.first_seen,
+        last_seen=entity.last_seen,
+        risk_score=max_risk,
+        max_severity=max_sev,
+        event_count=event_count,
+        source_event_ids=ev_ids,
+    )
+
+
+@router.get("/{investigation_id}/entities", response_model=list[EntityOut])
+def list_entities(
+    entity_type: str | None = Query(default=None),
+    q: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    inv: Investigation = Depends(get_owned_investigation),
+):
+    stmt = select(Entity).where(Entity.investigation_id == inv.id)
+    if entity_type:
+        try:
+            norm = normalize_entity_type(entity_type)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        stmt = stmt.where(Entity.entity_type == norm)
+    if q:
+        stmt = stmt.where(Entity.name.ilike(f"%{q.strip()}%"))
+    entities = list(
+        db.execute(stmt.order_by(Entity.risk_score.desc(), Entity.entity_type.asc(), Entity.name.asc())).scalars().all()
+    )
+    return [_to_entity_out(db, inv.id, e) for e in entities]
+
+
+@router.get("/{investigation_id}/entities/{entity_id}", response_model=EntityDetailOut)
+def get_entity_detail(
+    entity_id: str,
+    db: Session = Depends(get_db),
+    inv: Investigation = Depends(get_owned_investigation),
+):
+    entity = graph_queries.find_entity(db, inv.id, entity_id=entity_id)
+    if entity is None:
+        raise HTTPException(status_code=404, detail="Entity not found")
+
+    events = _events_for_entity(db, inv.id, entity)
+    neighbor_hits = graph_queries.find_neighbors(db, inv.id, entity.id, direction="both", max_depth=1)
+
+    neighbors_by_id: dict[str, Entity] = {}
+    rels_out: list[RelationshipViewOut] = []
+    seen_rel_ids: set[str] = set()
+    for hit in neighbor_hits:
+        neighbors_by_id[hit.entity.id] = hit.entity
+        rel = hit.relationship
+        if rel.id in seen_rel_ids:
+            continue
+        seen_rel_ids.add(rel.id)
+        src = entity if rel.source_entity_id == entity.id else hit.entity
+        tgt = hit.entity if rel.target_entity_id == hit.entity.id else entity
+        rels_out.append(
+            RelationshipViewOut(
+                id=rel.id,
+                investigation_id=inv.id,
+                relationship_type=rel.relationship_type,
+                source_entity_id=src.id,
+                source_entity_type=src.entity_type,
+                source_entity_name=src.name,
+                target_entity_id=tgt.id,
+                target_entity_type=tgt.entity_type,
+                target_entity_name=tgt.name,
+                source_event_id=rel.source_event_id,
+                timestamp=rel.timestamp,
+                confidence=rel.confidence if rel.confidence is not None else 1.0,
+                source=rel.source,
+            )
+        )
+
+    return EntityDetailOut(
+        entity=_to_entity_out(db, inv.id, entity),
+        related_events=[
+            EntityEventSummary(
+                id=ev.id,
+                timestamp=ev.timestamp,
+                event_type=ev.event_type,
+                host=ev.host,
+                user=ev.user,
+                process_name=ev.process_name,
+                parent_process=ev.parent_process,
+                command_line=ev.command_line,
+                file_path=ev.file_path,
+                source_ip=ev.source_ip,
+                destination_ip=ev.destination_ip,
+                severity=ev.severity,
+                risk_score=ev.risk_score,
+                source_file=ev.source_file,
+                raw_event_id=ev.raw_event_id,
+                evidence_file_id=ev.evidence_file_id,
+            )
+            for ev in events
+        ],
+        relationships=rels_out,
+        neighbors=[_to_entity_out(db, inv.id, n) for n in sorted(neighbors_by_id.values(), key=lambda x: (x.entity_type, x.name.lower()))],
+        provenance_files=sorted({ev.source_file for ev in events if ev.source_file}),
+    )
+
+
+@router.get("/{investigation_id}/relationships", response_model=list[RelationshipViewOut])
+def list_relationships(
+    relationship_type: str | None = Query(default=None),
+    entity_id: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    inv: Investigation = Depends(get_owned_investigation),
+):
+    stmt = select(Relationship).where(Relationship.investigation_id == inv.id)
+    if relationship_type:
+        stmt = stmt.where(Relationship.relationship_type == relationship_type)
+    if entity_id:
+        stmt = stmt.where(
+            or_(Relationship.source_entity_id == entity_id, Relationship.target_entity_id == entity_id)
+        )
+    rels = list(db.execute(stmt.order_by(Relationship.timestamp.asc(), Relationship.id.asc())).scalars().all())
+    entities_by_id = {
+        e.id: e for e in db.scalars(select(Entity).where(Entity.investigation_id == inv.id))
+    }
+    out: list[RelationshipViewOut] = []
+    for rel in rels:
+        src = entities_by_id.get(rel.source_entity_id)
+        tgt = entities_by_id.get(rel.target_entity_id)
+        if src is None or tgt is None:
+            continue
+        out.append(
+            RelationshipViewOut(
+                id=rel.id,
+                investigation_id=inv.id,
+                relationship_type=rel.relationship_type,
+                source_entity_id=src.id,
+                source_entity_type=src.entity_type,
+                source_entity_name=src.name,
+                target_entity_id=tgt.id,
+                target_entity_type=tgt.entity_type,
+                target_entity_name=tgt.name,
+                source_event_id=rel.source_event_id,
+                timestamp=rel.timestamp,
+                confidence=rel.confidence if rel.confidence is not None else 1.0,
+                source=rel.source,
+            )
+        )
+    return out
+
+
+@router.post("/{investigation_id}/events/{event_id}/triage-verify", response_model=ForensicEventDetail)
+def verify_event_triage(
+    event_id: str,
+    body: EventTriageVerifyRequest,
+    db: Session = Depends(get_db),
+    inv: Investigation = Depends(get_owned_investigation),
+    user: User = Depends(get_current_user),
+):
+    ev = db.execute(
+        select(ForensicEvent).where(ForensicEvent.id == event_id, ForensicEvent.investigation_id == inv.id)
+    ).scalar_one_or_none()
+    if ev is None:
+        raise HTTPException(status_code=404, detail="Forensic event not found")
+
+    ev.triage_verified = body.triage_verified
+    ev.triage_verified_note = body.triage_verified_note
+    ev.triage_verified_at = datetime.now(timezone.utc)
+    record_audit_event(
+        db,
+        action="triage.verify",
+        target_type="forensic_event",
+        target_id=ev.id,
+        actor_user=user,
+        investigation_id=inv.id,
+        details={"triage_verified": body.triage_verified},
+    )
+    db.commit()
+    db.refresh(ev)
+    return ev
 
 
 @router.get("/{investigation_id}/evidence", response_model=list[EvidenceFileOut])

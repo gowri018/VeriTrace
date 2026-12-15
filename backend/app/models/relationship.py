@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, Float, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.orm import relationship as orm_relationship
 
@@ -11,7 +11,7 @@ from app.db_types import UTCDateTime, utcnow
 
 class Relationship(Base):
     """A directed edge between two Entities, e.g. (User)-[logged_into]->(Host).
-    `source_event_id` links the edge back to the event that evidences it."""
+    Retains full provenance: `source_event_id`, `timestamp`, `confidence`, `source`."""
     __tablename__ = "relationships"
     __table_args__ = (
         UniqueConstraint(
@@ -36,6 +36,9 @@ class Relationship(Base):
     source_event_id: Mapped[str | None] = mapped_column(
         String(36), ForeignKey("forensic_events.id", ondelete="SET NULL"), nullable=True, index=True
     )
+    timestamp: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True, index=True)
+    confidence: Mapped[float] = mapped_column(Float, nullable=False, default=1.0)
+    source: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow)
 
     investigation = orm_relationship("Investigation", back_populates="relationships")

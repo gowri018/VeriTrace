@@ -1,14 +1,19 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import DashboardLayout from "./layouts/DashboardLayout";
 import { useAuth } from "./contexts/AuthContext";
+import AgentsPage from "./pages/AgentsPage";
 import AttackGraphPage from "./pages/AttackGraphPage";
+import AuditSettingsPage from "./pages/AuditSettingsPage";
+import EvaluationPage from "./pages/EvaluationPage";
 import EvidencePage from "./pages/EvidencePage";
+import FindingsPage from "./pages/FindingsPage";
 import InvestigationDetailPage from "./pages/InvestigationDetailPage";
 import InvestigationsPage from "./pages/InvestigationsPage";
 import LoginPage from "./pages/LoginPage";
+import MitrePage from "./pages/MitrePage";
 import OverviewPage from "./pages/OverviewPage";
-import PlaceholderPage from "./pages/PlaceholderPage";
 import TimelinePage from "./pages/TimelinePage";
+import VerificationPage from "./pages/VerificationPage";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -34,11 +39,12 @@ export default function App() {
         <Route path="/evidence" element={<EvidencePage />} />
         <Route path="/timeline" element={<TimelinePage />} />
         <Route path="/attack-graph" element={<AttackGraphPage />} />
-        <Route path="/findings" element={<PlaceholderPage title="Findings" phase="Phase 7" />} />
-        <Route path="/verification" element={<PlaceholderPage title="Verification" phase="Phase 7" />} />
-        <Route path="/mitre" element={<PlaceholderPage title="MITRE ATT&CK" phase="Phase 6" />} />
-        <Route path="/agents" element={<PlaceholderPage title="Agents" phase="Phase 5" />} />
-        <Route path="/settings" element={<PlaceholderPage title="System Settings" phase="Phase 2" />} />
+        <Route path="/findings" element={<FindingsPage />} />
+        <Route path="/mitre" element={<MitrePage />} />
+        <Route path="/agents" element={<AgentsPage />} />
+        <Route path="/verification" element={<VerificationPage />} />
+        <Route path="/evaluation" element={<EvaluationPage />} />
+        <Route path="/audit" element={<AuditSettingsPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

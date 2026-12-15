@@ -1039,6 +1039,6 @@ def test_retrieval_package_has_no_llm_or_agent_dependencies():
     from app.agents.graph_agent import GraphAgent
     from app.agents.orchestrator import AgentOrchestrator
 
-    with pytest.raises(NotImplementedError):  # agents / orchestration remain unimplemented (Phase 3+)
-        GraphAgent().run("x")
+    assert callable(getattr(GraphAgent, "run", None))
+    assert callable(getattr(AgentOrchestrator, "run_investigation", None))
     assert not [m for m in dir(AgentOrchestrator) if m in ("retrieve", "hybrid_retrieve")]

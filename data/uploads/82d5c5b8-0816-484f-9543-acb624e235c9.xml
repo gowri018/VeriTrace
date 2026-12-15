@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:45:00Z" />
+      <EventRecordID>22001</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:45:55Z" />
+      <EventRecordID>22002</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:46:50Z" />
+      <EventRecordID>22003</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:47:45Z" />
+      <EventRecordID>22004</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:48:40Z" />
+      <EventRecordID>22005</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:49:35Z" />
+      <EventRecordID>22006</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:50:30Z" />
+      <EventRecordID>22007</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:51:25Z" />
+      <EventRecordID>22008</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:52:20Z" />
+      <EventRecordID>22009</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:53:15Z" />
+      <EventRecordID>22010</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:54:10Z" />
+      <EventRecordID>22011</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:55:05Z" />
+      <EventRecordID>22012</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:56:00Z" />
+      <EventRecordID>22013</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:56:55Z" />
+      <EventRecordID>22014</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:57:50Z" />
+      <EventRecordID>22015</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:58:45Z" />
+      <EventRecordID>22016</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T01:59:40Z" />
+      <EventRecordID>22017</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:00:35Z" />
+      <EventRecordID>22018</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:01:30Z" />
+      <EventRecordID>22019</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:02:25Z" />
+      <EventRecordID>22020</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:03:20Z" />
+      <EventRecordID>22021</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\svchost.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:04:15Z" />
+      <EventRecordID>22022</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-DB-02</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">SYSTEM</Data>
+      <Data Name="Image">C:\Windows\System32\taskhostw.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\services.exe</Data>
+      <Data Name="CommandLine">svchost.exe -k netsvcs -p</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:14:11Z" />
+      <EventRecordID>22023</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">svc_backup</Data>
+      <Data Name="Image">C:\Windows\System32\cmd.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\wbem\wmiprvse.exe</Data>
+      <Data Name="CommandLine">cmd.exe /c dir C:\Windows\Temp &amp;&amp; query user</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:15:30Z" />
+      <EventRecordID>22024</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">svc_backup</Data>
+      <Data Name="Image">C:\Windows\Temp\mimikatz.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\cmd.exe</Data>
+      <Data Name="CommandLine">mimikatz.exe privilege::debug sekurlsa::logonpasswords exit</Data>
+      <Data Name="Hashes">SHA256=f79120505932db8664767a6d21b91498415c851df87f1f04f40fe727c1688248</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>11</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:15:48Z" />
+      <EventRecordID>22025</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">svc_backup</Data>
+      <Data Name="Image">C:\Windows\Temp\mimikatz.exe</Data>
+      <Data Name="TargetFilename">C:\Windows\Temp\lsass_dump.dmp</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-05T02:16:30Z" />
+      <EventRecordID>22026</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-APP-04</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">svc_backup</Data>
+      <Data Name="Image">C:\Windows\System32\net.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\cmd.exe</Data>
+      <Data Name="CommandLine">net use \\HOST-DB-02\C$ /user:CORP\svc_backup</Data>
+    </EventData>
+  </Event>
+</Events>

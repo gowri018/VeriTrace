@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint
+from sqlalchemy import JSON, CheckConstraint, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -11,9 +11,8 @@ from app.models.constants import ENTITY_TYPES, sql_in
 
 class Entity(Base):
     """
-    A distinct forensic entity (user, host, process, file, ip, domain)
-    extracted from normalized events within an investigation. This is the
-    relational precursor to the future Neo4j knowledge graph.
+    A distinct forensic entity (user, host, process, file, ip, domain, session, event, hash)
+    extracted from normalized events within an investigation.
     """
     __tablename__ = "entities"
     __table_args__ = (
@@ -31,6 +30,10 @@ class Entity(Base):
 
     first_seen: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
     last_seen: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
+    risk_score: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    max_severity: Mapped[str] = mapped_column(String(20), nullable=False, default="informational")
+    event_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    source_event_ids: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow)
 
     investigation = relationship("Investigation", back_populates="entities")

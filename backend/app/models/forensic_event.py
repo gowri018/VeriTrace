@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 from app.db_types import UTCDateTime, utcnow
-from app.models.constants import SEVERITIES, sql_in
+from app.models.constants import SEVERITIES, TRIAGE_VERIFICATION_STATUSES, sql_in
 
 
 class ForensicEvent(Base):
@@ -20,6 +20,7 @@ class ForensicEvent(Base):
         Index("ix_forensic_events_investigation_id_timestamp", "investigation_id", "timestamp"),
         CheckConstraint(sql_in("severity", SEVERITIES), name="severity_valid"),
         CheckConstraint("risk_score >= 0 AND risk_score <= 100", name="risk_score_range"),
+        CheckConstraint(sql_in("triage_verified", TRIAGE_VERIFICATION_STATUSES), name="triage_verified_valid"),
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
@@ -54,6 +55,9 @@ class ForensicEvent(Base):
     triage_reasons: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     matched_rules: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     rule_version: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    triage_verified: Mapped[str] = mapped_column(String(30), nullable=False, default="UNREVIEWED")
+    triage_verified_note: Mapped[str | None] = mapped_column(String(2000), nullable=True)
+    triage_verified_at: Mapped[datetime | None] = mapped_column(UTCDateTime, nullable=True)
 
     raw_event_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     source_file: Mapped[str | None] = mapped_column(String(500), nullable=True)

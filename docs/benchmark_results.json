@@ -1,0 +1,1809 @@
+{
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedder_warmup_ms": 26080,
+  "repetitions": 3,
+  "environment": {
+    "python": "3.12.7",
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu_threads": 16,
+    "deterministic_agent_mode": true,
+    "llm_network_calls": 0
+  },
+  "cases": [
+    {
+      "case_id": "CASE-2026-001",
+      "case_name": "Phishing Macro & PowerShell C2",
+      "query": "How did winword.exe spawn powershell.exe, download stage2.exe, and connect to external C2 on HOST-FIN-01?",
+      "attack_start": "2026-04-02T09:14:00Z",
+      "total_events": 101,
+      "ground_truth_attack_events": 17,
+      "benign_noise_events": 84,
+      "total_entities": 113,
+      "total_relationships": 157,
+      "vector_count": 258,
+      "ingest_ms": 754,
+      "index_build_ms": 10242,
+      "files": [
+        {
+          "filename": "proxy_egress.csv",
+          "bytes": 5602,
+          "sha256_prefix": "ccbcf433d565",
+          "records_processed": 38,
+          "records_accepted": 38,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "sysmon_endpoint.xml",
+          "bytes": 29082,
+          "sha256_prefix": "e8a56686dcc0",
+          "records_processed": 36,
+          "records_accepted": 36,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "windows_security.jsonl",
+          "bytes": 7444,
+          "sha256_prefix": "8c99ee6fe7d4",
+          "records_processed": 27,
+          "records_accepted": 27,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        }
+      ],
+      "baselines": [
+        {
+          "method": "rule_based_triage",
+          "retrieved_count": 45,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 0,
+          "execution_time_std_ms": 0.0,
+          "retrieval_latency_mean_ms": 0,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.2889,
+              "recall": 0.7647,
+              "f1": 0.4194
+            },
+            "retrieval": {
+              "recall_at_k": 0.4706,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.4455
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 0,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 0
+            }
+          }
+        },
+        {
+          "method": "vector_rag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 120,
+          "execution_time_std_ms": 9.3,
+          "retrieval_latency_mean_ms": 120,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.6923,
+              "recall": 0.5294,
+              "f1": 0.6
+            },
+            "retrieval": {
+              "recall_at_k": 0.5294,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.1287
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 115,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 115
+            }
+          }
+        },
+        {
+          "method": "graphrag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 668.3,
+          "execution_time_std_ms": 193.5,
+          "retrieval_latency_mean_ms": 668.3,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 1.0,
+              "recall": 0.8235,
+              "f1": 0.9032
+            },
+            "retrieval": {
+              "recall_at_k": 0.8235,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.1386
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 942,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 942
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag",
+          "retrieved_count": 95,
+          "generated_claims": 6,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 1030,
+          "execution_time_std_ms": 188.7,
+          "retrieval_latency_mean_ms": 901.7,
+          "agent_execution_mean_ms": 1030,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.1789,
+              "recall": 1.0,
+              "f1": 0.3036
+            },
+            "retrieval": {
+              "recall_at_k": 0.4706,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.9406
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 878,
+              "agent_execution_time_ms": 878,
+              "retrieval_latency_ms": 740
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag_verified",
+          "retrieved_count": 95,
+          "generated_claims": 12,
+          "verified_claims": 11,
+          "unsupported_claims": 0,
+          "execution_time_ms": 1227.3,
+          "execution_time_std_ms": 66.6,
+          "retrieval_latency_mean_ms": 741.7,
+          "agent_execution_mean_ms": 861.7,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.1789,
+              "recall": 1.0,
+              "f1": 0.3036
+            },
+            "retrieval": {
+              "recall_at_k": 0.4706,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.9167,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.9406
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 1.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 1314,
+              "agent_execution_time_ms": 909,
+              "retrieval_latency_ms": 788
+            }
+          }
+        }
+      ],
+      "agent_traces": [
+        {
+          "agent_name": "evidence_agent",
+          "status": "completed",
+          "duration_ms": 460,
+          "tool_calls": 3,
+          "retrieved_evidence_count": 95
+        },
+        {
+          "agent_name": "timeline_agent",
+          "status": "completed",
+          "duration_ms": 11,
+          "tool_calls": 1,
+          "retrieved_evidence_count": 95
+        },
+        {
+          "agent_name": "threat_agent",
+          "status": "completed",
+          "duration_ms": 1,
+          "tool_calls": 0,
+          "retrieved_evidence_count": 45
+        },
+        {
+          "agent_name": "graph_agent",
+          "status": "completed",
+          "duration_ms": 261,
+          "tool_calls": 2,
+          "retrieved_evidence_count": 77
+        },
+        {
+          "agent_name": "mitre_agent",
+          "status": "completed",
+          "duration_ms": 1,
+          "tool_calls": 8,
+          "retrieved_evidence_count": 48
+        }
+      ],
+      "verification_claims": [
+        {
+          "claim_id": "CLM-B300BBD5CF",
+          "rule_id": "R-MACRO-PS-001",
+          "claim_text": "Office application 'winword.exe' spawned 'powershell.exe' (suspicious macro-dropper pattern).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_office_parent_spawn",
+            "has_spawned_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-1D4556783F",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (external_ip).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-7A74971979",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "PARTIALLY_SUPPORTED",
+          "ui_badge": "WARNING",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_target_file"
+          ],
+          "missing_conditions": [
+            "has_download_indicator"
+          ],
+          "contradictions": [],
+          "triage_risk_score": 92,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-3337F1A11D",
+          "rule_id": "R-CHAIN-001",
+          "claim_text": "Investigation query 'How did winword.exe spawn powershell.exe, download stage2.exe, and connect to external C2 on HOST-FIN-01?': correlated across GraphRAG, timeline chronology, and threat analysis. Path: lpatel (user) -[logged_into]-> HOST-HR-03 (host) -[executed]-> outlook.exe (process) -[spawned]",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_multi_event_temporal_order",
+            "has_multi_hop_relationships"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-C04DD42777",
+          "rule_id": "R-MACRO-PS-001",
+          "claim_text": "Office application 'winword.exe' spawned 'powershell.exe' (suspicious macro-dropper pattern).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_office_parent_spawn",
+            "has_spawned_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 84,
+          "evidence_count": 1
+        },
+        {
+          "claim_id": "CLM-4BCD6E52A6",
+          "rule_id": "R-PS-ENC-001",
+          "claim_text": "powershell.exe executed an encoded/obfuscated command.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_powershell_process",
+            "has_encoded_command"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 84,
+          "evidence_count": 1
+        },
+        {
+          "claim_id": "CLM-471F7C62DC",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (104.18.2.20).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 41
+        },
+        {
+          "claim_id": "CLM-12CE48CD1D",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 41
+        },
+        {
+          "claim_id": "CLM-D0D99856CA",
+          "rule_id": "R-PERSIST-001",
+          "claim_text": "Process wrote artifact into autostart/startup persistence location.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_persistence_path",
+            "has_persistence_write_action"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 89,
+          "evidence_count": 3
+        },
+        {
+          "claim_id": "CLM-31AFBBD117",
+          "rule_id": "R-MACRO-PS-001",
+          "claim_text": "Office application 'winword.exe' spawned 'powershell.exe' (suspicious macro-dropper pattern).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_office_parent_spawn",
+            "has_spawned_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 95
+        },
+        {
+          "claim_id": "CLM-981520991C",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (external_ip).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 95
+        },
+        {
+          "claim_id": "CLM-0A5ACDB5AA",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 95
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-2026-002",
+      "case_name": "Password Spray, Mimikatz & Lateral Movement",
+      "query": "What password spray, mimikatz credential dumping on HOST-APP-04, lateral movement to HOST-DB-02, and exfiltration occurred?",
+      "attack_start": "2026-04-05T02:10:00Z",
+      "total_events": 85,
+      "ground_truth_attack_events": 25,
+      "benign_noise_events": 60,
+      "total_entities": 55,
+      "total_relationships": 73,
+      "vector_count": 158,
+      "ingest_ms": 484,
+      "index_build_ms": 5841,
+      "files": [
+        {
+          "filename": "lateral_movement.json",
+          "bytes": 7482,
+          "sha256_prefix": "ca96955f56be",
+          "records_processed": 23,
+          "records_accepted": 23,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "security_auth_spray.log",
+          "bytes": 7526,
+          "sha256_prefix": "2d938822e0ae",
+          "records_processed": 36,
+          "records_accepted": 36,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "sysmon_host_app04.xml",
+          "bytes": 17711,
+          "sha256_prefix": "7569964ab3ba",
+          "records_processed": 26,
+          "records_accepted": 26,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        }
+      ],
+      "baselines": [
+        {
+          "method": "rule_based_triage",
+          "retrieved_count": 20,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 0,
+          "execution_time_std_ms": 0.0,
+          "retrieval_latency_mean_ms": 0,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889
+            },
+            "retrieval": {
+              "recall_at_k": 0.6,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.2353
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 0,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 0
+            }
+          }
+        },
+        {
+          "method": "vector_rag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 93,
+          "execution_time_std_ms": 4.1,
+          "retrieval_latency_mean_ms": 93,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "retrieval": {
+              "recall_at_k": 0.6,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.1765
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 93,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 93
+            }
+          }
+        },
+        {
+          "method": "graphrag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 374.3,
+          "execution_time_std_ms": 11.1,
+          "retrieval_latency_mean_ms": 374.3,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.7333,
+              "recall": 0.44,
+              "f1": 0.55
+            },
+            "retrieval": {
+              "recall_at_k": 0.44,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.1765
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 387,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 387
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag",
+          "retrieved_count": 85,
+          "generated_claims": 8,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 675.3,
+          "execution_time_std_ms": 37.2,
+          "retrieval_latency_mean_ms": 564,
+          "agent_execution_mean_ms": 675.3,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.2941,
+              "recall": 1.0,
+              "f1": 0.4545
+            },
+            "retrieval": {
+              "recall_at_k": 0.56,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 1.0
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 629,
+              "agent_execution_time_ms": 629,
+              "retrieval_latency_ms": 521
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag_verified",
+          "retrieved_count": 85,
+          "generated_claims": 12,
+          "verified_claims": 10,
+          "unsupported_claims": 2,
+          "execution_time_ms": 993.7,
+          "execution_time_std_ms": 91.1,
+          "retrieval_latency_mean_ms": 570.7,
+          "agent_execution_mean_ms": 700.3,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.2941,
+              "recall": 1.0,
+              "f1": 0.4545
+            },
+            "retrieval": {
+              "recall_at_k": 0.56,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.8333,
+              "unsupported_claim_rate": 0.1667,
+              "evidence_coverage": 1.0
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 1.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 1095,
+              "agent_execution_time_ms": 746,
+              "retrieval_latency_ms": 582
+            }
+          }
+        }
+      ],
+      "agent_traces": [
+        {
+          "agent_name": "evidence_agent",
+          "status": "completed",
+          "duration_ms": 423,
+          "tool_calls": 3,
+          "retrieved_evidence_count": 85
+        },
+        {
+          "agent_name": "timeline_agent",
+          "status": "completed",
+          "duration_ms": 11,
+          "tool_calls": 1,
+          "retrieved_evidence_count": 85
+        },
+        {
+          "agent_name": "threat_agent",
+          "status": "completed",
+          "duration_ms": 1,
+          "tool_calls": 0,
+          "retrieved_evidence_count": 65
+        },
+        {
+          "agent_name": "graph_agent",
+          "status": "completed",
+          "duration_ms": 217,
+          "tool_calls": 2,
+          "retrieved_evidence_count": 79
+        },
+        {
+          "agent_name": "mitre_agent",
+          "status": "completed",
+          "duration_ms": 3,
+          "tool_calls": 10,
+          "retrieved_evidence_count": 24
+        }
+      ],
+      "verification_claims": [
+        {
+          "claim_id": "CLM-8406864D20",
+          "rule_id": "R-PS-ENC-001",
+          "claim_text": "powershell.exe executed an encoded/obfuscated command.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_powershell_process",
+            "has_encoded_command"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 87,
+          "evidence_count": 3
+        },
+        {
+          "claim_id": "CLM-7D9E7FDA9A",
+          "rule_id": "R-CRED-001",
+          "claim_text": "Credential dumping / OS credential material access occurred.",
+          "status": "CONTRADICTED",
+          "ui_badge": "CONTRADICTED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_executed_relationship"
+          ],
+          "missing_conditions": [
+            "has_credential_tool_indicator"
+          ],
+          "contradictions": [
+            "Claim asserts credential dumping, but cited events contain no credential access process/command indicators."
+          ],
+          "triage_risk_score": 35,
+          "evidence_count": 3
+        },
+        {
+          "claim_id": "CLM-5B19428A66",
+          "rule_id": "R-AUTH-FAIL-001",
+          "claim_text": "Account experienced anomalous or failed authentication attempts.",
+          "status": "UNSUPPORTED",
+          "ui_badge": "UNVERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [
+            "has_failed_login_burst"
+          ],
+          "contradictions": [],
+          "triage_risk_score": 70,
+          "evidence_count": 3
+        },
+        {
+          "claim_id": "CLM-143057C089",
+          "rule_id": "R-CHAIN-001",
+          "claim_text": "Investigation query 'What password spray, mimikatz credential dumping on HOST-APP-04, lateral movement to HOST-DB-02, and exfiltration occurred?': correlated across GraphRAG, timeline chronology, and threat analysis. Path: sql_reader (user) -[logged_into]-> HOST-APP-04 (host) -[executed]-> cmd.exe (",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_multi_event_temporal_order",
+            "has_multi_hop_relationships"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 87,
+          "evidence_count": 3
+        },
+        {
+          "claim_id": "CLM-323D3D1B47",
+          "rule_id": "R-PS-ENC-001",
+          "claim_text": "powershell.exe executed an encoded/obfuscated command.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_powershell_process",
+            "has_encoded_command"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 84,
+          "evidence_count": 1
+        },
+        {
+          "claim_id": "CLM-7CAD86D46B",
+          "rule_id": "R-OBS-001",
+          "claim_text": "Hypothesis: Sensitive files were archived (.zip), transferred externally over HTTPS, and/or deleted to impede forensic recovery.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 94,
+          "evidence_count": 6
+        },
+        {
+          "claim_id": "CLM-2B6C5C501F",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (192.0.2.88).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 84,
+          "evidence_count": 1
+        },
+        {
+          "claim_id": "CLM-7F83AE971E",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 84,
+          "evidence_count": 1
+        },
+        {
+          "claim_id": "CLM-08FD29AC6C",
+          "rule_id": "R-AUTH-FAIL-001",
+          "claim_text": "Account experienced anomalous or failed authentication attempts.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_failed_login_burst"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 89,
+          "evidence_count": 16
+        },
+        {
+          "claim_id": "CLM-D2A049BF49",
+          "rule_id": "R-CRED-001",
+          "claim_text": "Credential dumping / OS credential material access occurred.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_credential_tool_indicator",
+            "has_executed_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 89,
+          "evidence_count": 2
+        },
+        {
+          "claim_id": "CLM-36C04840E1",
+          "rule_id": "R-OBS-001",
+          "claim_text": "Hypothesis: Observed remote administration / SMB/RDP/WMI activity across 44 event(s).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 93,
+          "evidence_count": 44
+        },
+        {
+          "claim_id": "CLM-5D686C0FAC",
+          "rule_id": "R-CRED-001",
+          "claim_text": "Credential dumping / OS credential material access occurred.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_credential_tool_indicator",
+            "has_executed_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 95,
+          "evidence_count": 85
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-2026-003",
+      "case_name": "Insider Archive Staging & Cloud Exfiltration",
+      "query": "How did user dkumar archive payroll and customer data with powershell and exfiltrate to 198.51.100.140 on HOST-EXEC-09?",
+      "attack_start": "2026-04-08T18:55:00Z",
+      "total_events": 85,
+      "ground_truth_attack_events": 13,
+      "benign_noise_events": 72,
+      "total_entities": 56,
+      "total_relationships": 78,
+      "vector_count": 163,
+      "ingest_ms": 587,
+      "index_build_ms": 5255,
+      "files": [
+        {
+          "filename": "cloud_proxy.csv",
+          "bytes": 4576,
+          "sha256_prefix": "628c25d62603",
+          "records_processed": 29,
+          "records_accepted": 29,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "host_usb_file_audit.log",
+          "bytes": 3363,
+          "sha256_prefix": "1523c1e8d805",
+          "records_processed": 17,
+          "records_accepted": 17,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "workstation_edr.jsonl",
+          "bytes": 11568,
+          "sha256_prefix": "f2cdee8df7f0",
+          "records_processed": 40,
+          "records_accepted": 39,
+          "records_rejected": 1,
+          "parse_status": "parsed"
+        }
+      ],
+      "baselines": [
+        {
+          "method": "rule_based_triage",
+          "retrieved_count": 36,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 0,
+          "execution_time_std_ms": 0.0,
+          "retrieval_latency_mean_ms": 0,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.3056,
+              "recall": 0.8462,
+              "f1": 0.449
+            },
+            "retrieval": {
+              "recall_at_k": 0.8462,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.4235
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 0,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 0
+            }
+          }
+        },
+        {
+          "method": "vector_rag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 81.7,
+          "execution_time_std_ms": 58.2,
+          "retrieval_latency_mean_ms": 81.7,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.8,
+              "recall": 0.9231,
+              "f1": 0.8571
+            },
+            "retrieval": {
+              "recall_at_k": 0.9231,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.1765
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 164,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 164
+            }
+          }
+        },
+        {
+          "method": "graphrag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 316.7,
+          "execution_time_std_ms": 120.1,
+          "retrieval_latency_mean_ms": 316.7,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.8,
+              "recall": 0.9231,
+              "f1": 0.8571
+            },
+            "retrieval": {
+              "recall_at_k": 0.9231,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.1765
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 486,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 486
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag",
+          "retrieved_count": 70,
+          "generated_claims": 5,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 598.7,
+          "execution_time_std_ms": 343.8,
+          "retrieval_latency_mean_ms": 527.3,
+          "agent_execution_mean_ms": 598.3,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.1857,
+              "recall": 1.0,
+              "f1": 0.3133
+            },
+            "retrieval": {
+              "recall_at_k": 0.6923,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.8235
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 1084,
+              "agent_execution_time_ms": 1083,
+              "retrieval_latency_ms": 984
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag_verified",
+          "retrieved_count": 70,
+          "generated_claims": 6,
+          "verified_claims": 5,
+          "unsupported_claims": 1,
+          "execution_time_ms": 575.3,
+          "execution_time_std_ms": 151.6,
+          "retrieval_latency_mean_ms": 422.3,
+          "agent_execution_mean_ms": 488,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.1857,
+              "recall": 1.0,
+              "f1": 0.3133
+            },
+            "retrieval": {
+              "recall_at_k": 0.6923,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.8333,
+              "unsupported_claim_rate": 0.1667,
+              "evidence_coverage": 0.8235
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 1.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 789,
+              "agent_execution_time_ms": 690,
+              "retrieval_latency_ms": 588
+            }
+          }
+        }
+      ],
+      "agent_traces": [
+        {
+          "agent_name": "evidence_agent",
+          "status": "completed",
+          "duration_ms": 244,
+          "tool_calls": 3,
+          "retrieved_evidence_count": 70
+        },
+        {
+          "agent_name": "timeline_agent",
+          "status": "completed",
+          "duration_ms": 4,
+          "tool_calls": 1,
+          "retrieved_evidence_count": 70
+        },
+        {
+          "agent_name": "threat_agent",
+          "status": "completed",
+          "duration_ms": 0,
+          "tool_calls": 0,
+          "retrieved_evidence_count": 47
+        },
+        {
+          "agent_name": "graph_agent",
+          "status": "completed",
+          "duration_ms": 82,
+          "tool_calls": 2,
+          "retrieved_evidence_count": 66
+        },
+        {
+          "agent_name": "mitre_agent",
+          "status": "completed",
+          "duration_ms": 0,
+          "tool_calls": 6,
+          "retrieved_evidence_count": 36
+        }
+      ],
+      "verification_claims": [
+        {
+          "claim_id": "CLM-C2D3846B99",
+          "rule_id": "R-CHAIN-001",
+          "claim_text": "Investigation query 'How did user dkumar archive payroll and customer data with powershell and exfiltrate to 198.51.100.140 on HOST-EXEC-09?': correlated across GraphRAG, timeline chronology, and threat analysis. Path: admin_rpatel (user) -[logged_into]-> HOST-EXEC-09 (host) -[executed]-> explorer.e",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_multi_event_temporal_order",
+            "has_multi_hop_relationships"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 81,
+          "evidence_count": 4
+        },
+        {
+          "claim_id": "CLM-3294CA1AE2",
+          "rule_id": "R-OBS-001",
+          "claim_text": "Hypothesis: Sensitive files were archived (.zip), transferred externally over HTTPS, and/or deleted to impede forensic recovery.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 94,
+          "evidence_count": 10
+        },
+        {
+          "claim_id": "CLM-1864566CA2",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (13.107.4.50).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 94,
+          "evidence_count": 30
+        },
+        {
+          "claim_id": "CLM-BD719D14E1",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "UNSUPPORTED",
+          "ui_badge": "UNVERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "contradictions": [],
+          "triage_risk_score": 72,
+          "evidence_count": 30
+        },
+        {
+          "claim_id": "CLM-EA8AD3A0CC",
+          "rule_id": "R-OBS-001",
+          "claim_text": "Hypothesis: Observed remote administration / SMB/RDP/WMI activity across 10 event(s).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 83,
+          "evidence_count": 10
+        },
+        {
+          "claim_id": "CLM-84C8E5007E",
+          "rule_id": "R-OBS-001",
+          "claim_text": "Scoped query 'How did user dkumar archive payroll and customer data with powershell and exfiltrate to 198.51.100.140 on HOST-EXEC-09?' -> 70 relevant event(s) out of 85 total (intents=['execution', 'exfiltration'], entities=['198.51.100.140', 'dkumar', 'host-exec-09'], focused=70/85). Retained 25 qu",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 85,
+          "evidence_count": 70
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-2026-004",
+      "case_name": "Linux SSH Brute Force, Webshell & Reverse Shell",
+      "query": "How did SSH brute force lead to shell.php webshell execution, linpeas download, and python3 reverse shell on WEB-PROD-02?",
+      "attack_start": "2026-04-09T03:20:00Z",
+      "total_events": 92,
+      "ground_truth_attack_events": 24,
+      "benign_noise_events": 68,
+      "total_entities": 32,
+      "total_relationships": 44,
+      "vector_count": 136,
+      "ingest_ms": 202,
+      "index_build_ms": 2806,
+      "files": [
+        {
+          "filename": "apache_waf_egress.csv",
+          "bytes": 5809,
+          "sha256_prefix": "39ec5c583ad9",
+          "records_processed": 34,
+          "records_accepted": 34,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "auth_ssh.log",
+          "bytes": 6858,
+          "sha256_prefix": "aaa15c1ad3b8",
+          "records_processed": 34,
+          "records_accepted": 34,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        },
+        {
+          "filename": "linux_auditd_events.json",
+          "bytes": 8364,
+          "sha256_prefix": "8a0d2a459782",
+          "records_processed": 24,
+          "records_accepted": 24,
+          "records_rejected": 0,
+          "parse_status": "parsed"
+        }
+      ],
+      "baselines": [
+        {
+          "method": "rule_based_triage",
+          "retrieved_count": 20,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 0,
+          "execution_time_std_ms": 0.0,
+          "retrieval_latency_mean_ms": 0,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 1.0,
+              "recall": 0.8333,
+              "f1": 0.9091
+            },
+            "retrieval": {
+              "recall_at_k": 0.625,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.2174
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 0,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 0
+            }
+          }
+        },
+        {
+          "method": "vector_rag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 41,
+          "execution_time_std_ms": 2.9,
+          "retrieval_latency_mean_ms": 41,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 1.0,
+              "recall": 0.625,
+              "f1": 0.7692
+            },
+            "retrieval": {
+              "recall_at_k": 0.625,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.163
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 38,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 38
+            }
+          }
+        },
+        {
+          "method": "graphrag",
+          "retrieved_count": 15,
+          "generated_claims": 0,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 171.3,
+          "execution_time_std_ms": 16.0,
+          "retrieval_latency_mean_ms": 171.3,
+          "agent_execution_mean_ms": 0,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.1333,
+              "recall": 0.0833,
+              "f1": 0.1026
+            },
+            "retrieval": {
+              "recall_at_k": 0.0833,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 0.163
+            },
+            "explainability": {
+              "evidence_traceability": 0.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 190,
+              "agent_execution_time_ms": 0,
+              "retrieval_latency_ms": 190
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag",
+          "retrieved_count": 92,
+          "generated_claims": 5,
+          "verified_claims": 0,
+          "unsupported_claims": 0,
+          "execution_time_ms": 261.7,
+          "execution_time_std_ms": 19.8,
+          "retrieval_latency_mean_ms": 210,
+          "agent_execution_mean_ms": 261.7,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.2609,
+              "recall": 1.0,
+              "f1": 0.4138
+            },
+            "retrieval": {
+              "recall_at_k": 0.625,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.0,
+              "unsupported_claim_rate": 0.0,
+              "evidence_coverage": 1.0
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 0.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 272,
+              "agent_execution_time_ms": 272,
+              "retrieval_latency_ms": 226
+            }
+          }
+        },
+        {
+          "method": "multi_agent_graphrag_verified",
+          "retrieved_count": 92,
+          "generated_claims": 10,
+          "verified_claims": 9,
+          "unsupported_claims": 1,
+          "execution_time_ms": 565,
+          "execution_time_std_ms": 213.4,
+          "retrieval_latency_mean_ms": 339,
+          "agent_execution_mean_ms": 389,
+          "metrics": {
+            "status": "ok",
+            "detection": {
+              "precision": 0.2609,
+              "recall": 1.0,
+              "f1": 0.4138
+            },
+            "retrieval": {
+              "recall_at_k": 0.625,
+              "mrr": 1.0
+            },
+            "verification": {
+              "verification_rate": 0.9,
+              "unsupported_claim_rate": 0.1,
+              "evidence_coverage": 1.0
+            },
+            "explainability": {
+              "evidence_traceability": 1.0,
+              "explanation_completeness": 1.0
+            },
+            "efficiency": {
+              "investigation_time_ms": 380,
+              "agent_execution_time_ms": 263,
+              "retrieval_latency_ms": 219
+            }
+          }
+        }
+      ],
+      "agent_traces": [
+        {
+          "agent_name": "evidence_agent",
+          "status": "completed",
+          "duration_ms": 487,
+          "tool_calls": 3,
+          "retrieved_evidence_count": 92
+        },
+        {
+          "agent_name": "timeline_agent",
+          "status": "completed",
+          "duration_ms": 4,
+          "tool_calls": 1,
+          "retrieved_evidence_count": 92
+        },
+        {
+          "agent_name": "threat_agent",
+          "status": "completed",
+          "duration_ms": 0,
+          "tool_calls": 0,
+          "retrieved_evidence_count": 24
+        },
+        {
+          "agent_name": "graph_agent",
+          "status": "completed",
+          "duration_ms": 74,
+          "tool_calls": 2,
+          "retrieved_evidence_count": 61
+        },
+        {
+          "agent_name": "mitre_agent",
+          "status": "completed",
+          "duration_ms": 0,
+          "tool_calls": 6,
+          "retrieved_evidence_count": 42
+        }
+      ],
+      "verification_claims": [
+        {
+          "claim_id": "CLM-85771A0848",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 81,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-AFF3AD4886",
+          "rule_id": "R-AUTH-FAIL-001",
+          "claim_text": "Account experienced anomalous or failed authentication attempts.",
+          "status": "UNSUPPORTED",
+          "ui_badge": "UNVERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance"
+          ],
+          "missing_conditions": [
+            "has_failed_login_burst"
+          ],
+          "contradictions": [],
+          "triage_risk_score": 64,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-B2CADF358B",
+          "rule_id": "R-CHAIN-001",
+          "claim_text": "Investigation query 'How did SSH brute force lead to shell.php webshell execution, linpeas download, and python3 reverse shell on WEB-PROD-02?': correlated across GraphRAG, timeline chronology, and threat analysis. Path: admin (user) -[logged_into]-> WEB-PROD-02 (host) -[executed]-> php-fpm (process",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_multi_event_temporal_order",
+            "has_multi_hop_relationships"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 81,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-22236727D4",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 6
+        },
+        {
+          "claim_id": "CLM-D8586A0032",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (203.0.113.175).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-F46B96D02E",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 100,
+          "evidence_count": 5
+        },
+        {
+          "claim_id": "CLM-A69E3953F7",
+          "rule_id": "R-AUTH-FAIL-001",
+          "claim_text": "Account experienced anomalous or failed authentication attempts.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_failed_login_burst"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 94,
+          "evidence_count": 16
+        },
+        {
+          "claim_id": "CLM-1804FEE84D",
+          "rule_id": "R-C2-NET-001",
+          "claim_text": "Host process initiated outbound network connection to external IP (10.30.1.20).",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_external_network_destination",
+            "has_web_protocol_indicator",
+            "has_connected_to_relationship"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 85,
+          "evidence_count": 92
+        },
+        {
+          "claim_id": "CLM-68D44000F3",
+          "rule_id": "R-DL-STAGE-001",
+          "claim_text": "Process downloaded or staged a payload file from remote infrastructure.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_download_indicator",
+            "has_target_file"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 85,
+          "evidence_count": 92
+        },
+        {
+          "claim_id": "CLM-33A790A2E9",
+          "rule_id": "R-AUTH-FAIL-001",
+          "claim_text": "Account experienced anomalous or failed authentication attempts.",
+          "status": "SUPPORTED",
+          "ui_badge": "VERIFIED",
+          "solver_status": "sat",
+          "satisfied_conditions": [
+            "has_supporting_events",
+            "has_valid_provenance",
+            "has_failed_login_burst"
+          ],
+          "missing_conditions": [],
+          "contradictions": [],
+          "triage_risk_score": 85,
+          "evidence_count": 92
+        }
+      ]
+    }
+  ]
+}

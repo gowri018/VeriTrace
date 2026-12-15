@@ -10,24 +10,24 @@ export default function DataTable<T extends { id: string }>({ columns, rows, onR
   onRowClick?: (row: T) => void;
 }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto rounded-2xl border border-slate-700/45 bg-base-950/35">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs text-slate-500 border-b border-base-700">
+          <tr className="text-left text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-700/50 bg-base-900/60">
             {columns.map((c) => (
-              <th key={c.header} className="py-2 px-3 font-medium">{c.header}</th>
+              <th key={c.header} className="py-3 px-4 font-semibold">{c.header}</th>
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-slate-800/50">
           {rows.map((row) => (
             <tr
               key={row.id}
               onClick={() => onRowClick?.(row)}
-              className={`border-b border-base-800 ${onRowClick ? "cursor-pointer hover:bg-base-800/60" : ""}`}
+              className={`transition-colors ${onRowClick ? "cursor-pointer hover:bg-sky-500/5" : "hover:bg-base-900/30"}`}
             >
               {columns.map((c) => (
-                <td key={c.header} className={`py-2.5 px-3 text-slate-300 ${c.className ?? ""}`}>{c.render(row)}</td>
+                <td key={c.header} className={`py-3 px-4 text-slate-200 ${c.className ?? ""}`}>{c.render(row)}</td>
               ))}
             </tr>
           ))}

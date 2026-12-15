@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-02T09:05:12Z" />
+      <EventRecordID>10401</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-FIN-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">mchen</Data>
+      <Data Name="Image">C:\Program Files\Google\Chrome\Application\chrome.exe</Data>
+      <Data Name="ParentImage">C:\Windows\explorer.exe</Data>
+      <Data Name="CommandLine">"C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer</Data>
+      <Data Name="Hashes">SHA256=1111111111111111111111111111111111111111111111111111111111111111</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-02T09:14:04Z" />
+      <EventRecordID>10415</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-FIN-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">mchen</Data>
+      <Data Name="Image">C:\Program Files\Microsoft Office\root\Office16\winword.exe</Data>
+      <Data Name="ParentImage">C:\Program Files\Microsoft Office\root\Office16\outlook.exe</Data>
+      <Data Name="CommandLine">"C:\Program Files\Microsoft Office\root\Office16\winword.exe" /n "C:\Users\mchen\Downloads\Invoice_Q4_Urgent.docx"</Data>
+      <Data Name="TargetFilename">C:\Users\mchen\Downloads\Invoice_Q4_Urgent.docx</Data>
+      <Data Name="Hashes">SHA256=2222222222222222222222222222222222222222222222222222222222222222</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-02T09:14:29Z" />
+      <EventRecordID>10422</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-FIN-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">mchen</Data>
+      <Data Name="Image">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="ParentImage">C:\Program Files\Microsoft Office\root\Office16\winword.exe</Data>
+      <Data Name="CommandLine">powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA</Data>
+      <Data Name="Hashes">SHA256=3333333333333333333333333333333333333333333333333333333333333333</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>3</EventID>
+      <TimeCreated SystemTime="2026-04-02T09:14:35Z" />
+      <EventRecordID>10428</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-FIN-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">mchen</Data>
+      <Data Name="Image">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="SourceIp">10.14.2.35</Data>
+      <Data Name="SourcePort">52118</Data>
+      <Data Name="DestinationIp">198.51.100.77</Data>
+      <Data Name="DestinationPort">443</Data>
+      <Data Name="Protocol">tcp</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>11</EventID>
+      <TimeCreated SystemTime="2026-04-02T09:15:02Z" />
+      <EventRecordID>10435</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-FIN-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">mchen</Data>
+      <Data Name="Image">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="TargetFilename">C:\Users\mchen\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\updater.ps1</Data>
+      <Data Name="Hashes">SHA256=4444444444444444444444444444444444444444444444444444444444444444</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon" />
+      <EventID>1</EventID>
+      <TimeCreated SystemTime="2026-04-02T09:15:18Z" />
+      <EventRecordID>10440</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>HOST-FIN-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="User">mchen</Data>
+      <Data Name="Image">C:\Windows\System32\cmd.exe</Data>
+      <Data Name="ParentImage">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</Data>
+      <Data Name="CommandLine">cmd.exe /c whoami /all &amp;&amp; nltest /domain_trusts</Data>
+    </EventData>
+  </Event>
+</Events>

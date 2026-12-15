@@ -2,16 +2,38 @@
 // every backend call goes through the typed functions below.
 import axios, { AxiosError } from "axios";
 import type {
+  AgentRunDetailOut,
+  AgentRunSummaryOut,
+  AnalystDisposition,
+  AttackPathOut,
+  AuditLogOut,
   CurrentUser,
+  Severity,
+  SystemCapabilitiesOut,
   DashboardSummary,
+  EntityDetailOut,
+  EntityOut,
+  EvaluateRequest,
   EvidenceFile,
   EvidenceUploadResult,
+  ExperimentRunOut,
+  FindingOut,
   ForensicEvent,
   ForensicEventDetail,
+  ForensicReportOut,
   Investigation,
   InvestigationGraph,
+  LLMStatusOut,
+  MitreTechniqueMappingOut,
+  RelationshipViewOut,
+  TriageVerifiedStatus,
+  VerificationClaimOut,
+  VerificationSummaryOut,
+  VerifyResponse,
 } from "../types";
 import type {
+  GraphRAGContext,
+  GraphRAGContextRequest,
   RetrievalSearchRequest,
   RetrievalSearchResponse,
   VectorIndexOperation,
@@ -82,7 +104,7 @@ function toApiError(err: unknown): ApiError {
     return new ApiError(`Request failed (${status})`, status);
   }
   if (axiosErr.request) {
-    return new ApiError("Could not reach the VeriTrace backend. Is it running?");
+    return new ApiError("Could not reach the TRACE backend. Is it running?");
   }
   return new ApiError((err as Error).message || "Unknown error");
 }
@@ -105,6 +127,9 @@ export function login(email: string, password: string, rememberMe: boolean) {
 export function getCurrentUser() {
   return request<CurrentUser>(() => api.get("/auth/me"));
 }
+export function listUsers() {
+  return request<CurrentUser[]>(() => api.get("/auth/users"));
+}
 
 // ---- Dashboard ----
 export function getDashboardSummary() {
@@ -118,7 +143,15 @@ export function listInvestigations() {
 export function getInvestigation(id: string) {
   return request<Investigation>(() => api.get(`/investigations/${id}`));
 }
-export function createInvestigation(payload: { case_name: string; host?: string; analyst?: string; description?: string }) {
+export function createInvestigation(payload: {
+  case_name: string;
+  case_id?: string;
+  host?: string;
+  analyst?: string;
+  description?: string;
+  timezone?: string;
+  investigation_question?: string;
+}) {
   return request<Investigation>(() => api.post("/investigations", payload));
 }
 // Matches the backend's event/timeline query contract exactly
@@ -164,11 +197,38 @@ export function listInvestigationEvents(id: string, params: EventQueryParams = {
 export function getEventDetail(investigationId: string, eventId: string) {
   return request<ForensicEventDetail>(() => api.get(`/investigations/${investigationId}/events/${eventId}`));
 }
+export function verifyEventTriage(
+  investigationId: string,
+  eventId: string,
+  payload: { triage_verified: TriageVerifiedStatus; triage_verified_note?: string }
+) {
+  return request<ForensicEvent>(() =>
+    api.post(`/investigations/${investigationId}/events/${eventId}/triage-verify`, payload)
+  );
+}
 export function getInvestigationTimeline(id: string, params: EventQueryParams = {}) {
   return requestPagedEvents(`/investigations/${id}/timeline`, params);
 }
 export function getInvestigationGraph(id: string) {
   return request<InvestigationGraph>(() => api.get(`/investigations/${id}/graph`));
+}
+export function getInvestigationGraphPaths(
+  id: string,
+  params?: { source_entity_id?: string; target_entity_id?: string; max_depth?: number }
+) {
+  return request<AttackPathOut[]>(() => api.get(`/investigations/${id}/graph/paths`, { params }));
+}
+export function listInvestigationEntities(id: string, params?: { entity_type?: string; q?: string }) {
+  return request<EntityOut[]>(() => api.get(`/investigations/${id}/entities`, { params }));
+}
+export function getInvestigationEntityDetail(investigationId: string, entityId: string) {
+  return request<EntityDetailOut>(() => api.get(`/investigations/${investigationId}/entities/${entityId}`));
+}
+export function listInvestigationRelationships(
+  id: string,
+  params?: { relationship_type?: string; entity_id?: string }
+) {
+  return request<RelationshipViewOut[]>(() => api.get(`/investigations/${id}/relationships`, { params }));
 }
 export function updateInvestigation(
   id: string,
@@ -240,4 +300,163 @@ export function searchRetrieval(investigationId: string, body: RetrievalSearchRe
   return request<RetrievalSearchResponse>(() =>
     api.post(`/investigations/${investigationId}/retrieval/search`, body, { timeout: 120000 })
   );
+}
+
+// ---- GraphRAG Context Builder (Phase 2 Module 8) ----
+export function queryGraphRAGContext(investigationId: string, body: GraphRAGContextRequest) {
+  return request<GraphRAGContext>(() =>
+    api.post(`/investigations/${investigationId}/retrieval/context`, body, { timeout: 120000 })
+  );
+}
+
+// ---- Multi-Agent Investigation & Findings (Phase 3) ----
+export function getAgentsStatus() {
+  return request<LLMStatusOut>(() => api.get("/agents/status"));
+}
+export function runInvestigationAgents(investigationId: string, query: string) {
+  return request<AgentRunDetailOut>(() =>
+    api.post(`/investigations/${investigationId}/agents/run`, { query }, { timeout: 120000 })
+  );
+}
+export function listInvestigationAgentRuns(investigationId: string) {
+  return request<AgentRunSummaryOut[]>(() => api.get(`/investigations/${investigationId}/agents/runs`));
+}
+export function getInvestigationAgentRunDetail(investigationId: string, runId: string) {
+  return request<AgentRunDetailOut>(() => api.get(`/investigations/${investigationId}/agents/runs/${runId}`));
+}
+export function listInvestigationFindings(
+  investigationId: string,
+  params?: { status?: string; severity?: string; claim_type?: string }
+) {
+  return request<FindingOut[]>(() => api.get(`/investigations/${investigationId}/findings`, { params }));
+}
+export function listAllFindings(params?: { status?: string; severity?: string; claim_type?: string }) {
+  return request<FindingOut[]>(() => api.get("/findings", { params }));
+}
+export function listAllAgentRuns() {
+  return request<AgentRunSummaryOut[]>(() => api.get("/agents/runs"));
+}
+export function listMitreMappings(investigationId?: string) {
+  return request<MitreTechniqueMappingOut[]>(() =>
+    api.get("/mitre", { params: investigationId ? { investigation_id: investigationId } : undefined })
+  );
+}
+
+// ---- Formal Verification, Reports & Evaluation (Phase 4) ----
+export function verifyInvestigation(investigationId: string, runId?: string) {
+  return request<VerifyResponse>(() =>
+    api.post(`/investigations/${investigationId}/verify`, runId ? { run_id: runId } : {}, { timeout: 120000 })
+  );
+}
+export function listInvestigationVerification(investigationId: string, status?: string) {
+  return request<VerificationClaimOut[]>(() =>
+    api.get(`/investigations/${investigationId}/verification`, {
+      params: status ? { status } : undefined,
+    })
+  );
+}
+export function listAllVerificationClaims(params?: { investigation_id?: string; status?: string }) {
+  return request<VerificationClaimOut[]>(() => api.get("/verification", { params }));
+}
+export function getVerificationSummary(investigationId?: string) {
+  return request<VerificationSummaryOut>(() =>
+    api.get("/verification/summary", {
+      params: investigationId ? { investigation_id: investigationId } : undefined,
+    })
+  );
+}
+export function getInvestigationReport(investigationId: string) {
+  return request<ForensicReportOut>(() => api.get(`/investigations/${investigationId}/report`));
+}
+export async function downloadInvestigationReportMarkdown(investigationId: string, caseId: string) {
+  let res;
+  try {
+    res = await api.get(`/investigations/${investigationId}/report`, {
+      params: { format: "markdown" },
+      responseType: "blob",
+    });
+  } catch (err) {
+    throw toApiError(err);
+  }
+  const url = window.URL.createObjectURL(res.data as Blob);
+  try {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${caseId}-forensic-report.md`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } finally {
+    window.URL.revokeObjectURL(url);
+  }
+}
+export async function downloadInvestigationReportPdf(investigationId: string, caseId: string) {
+  let res;
+  try {
+    res = await api.get(`/investigations/${investigationId}/report`, {
+      params: { format: "pdf" },
+      responseType: "blob",
+    });
+  } catch (err) {
+    throw toApiError(err);
+  }
+  const url = window.URL.createObjectURL(res.data as Blob);
+  try {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${caseId}-forensic-report.pdf`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } finally {
+    window.URL.revokeObjectURL(url);
+  }
+}
+export function reviewFinding(
+  findingId: string,
+  body: { analyst_disposition: AnalystDisposition; analyst_notes?: string | null; corrected_severity?: Severity | null }
+) {
+  return request<FindingOut>(() => api.post(`/findings/${findingId}/review`, body));
+}
+export function reviewMitreMapping(
+  investigationId: string,
+  body: { technique_id: string; analyst_status: "candidate" | "confirmed" | "rejected" }
+) {
+  return request<MitreTechniqueMappingOut>(() => api.post(`/investigations/${investigationId}/mitre/review`, body));
+}
+export function getSystemCapabilities() {
+  return request<SystemCapabilitiesOut>(() => api.get("/system/capabilities"));
+}
+export function listAuditLogs(params?: { investigation_id?: string; action?: string }) {
+  return request<AuditLogOut[]>(() => api.get("/audit", { params }));
+}
+export function runInvestigationEvaluation(investigationId: string, body: EvaluateRequest) {
+  return request<ExperimentRunOut[]>(() =>
+    api.post(`/investigations/${investigationId}/evaluate`, body, { timeout: 180000 })
+  );
+}
+export function listExperiments(params?: { investigation_id?: string; experiment_id?: string }) {
+  return request<ExperimentRunOut[]>(() => api.get("/experiments", { params }));
+}
+export async function downloadExperimentsCsv(params?: { investigation_id?: string; experiment_id?: string }) {
+  let res;
+  try {
+    res = await api.get("/experiments/export", {
+      params: { format: "csv", ...(params || {}) },
+      responseType: "blob",
+    });
+  } catch (err) {
+    throw toApiError(err);
+  }
+  const url = window.URL.createObjectURL(res.data as Blob);
+  try {
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "trace-experiments.csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } finally {
+    window.URL.revokeObjectURL(url);
+  }
 }

@@ -49,6 +49,8 @@ class EvidenceFile(Base):
     records_rejected: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     parse_warnings: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     parse_rejections: Mapped[list] = mapped_column(JSON, nullable=False, default=list)  # [{location, reason}, ...]
+    parser_version: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    duplicate_of_evidence_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
     uploaded_at: Mapped[datetime] = mapped_column(UTCDateTime, nullable=False, default=utcnow)
 

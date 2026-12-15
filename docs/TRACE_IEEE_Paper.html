@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TRACE: A Verifiable Graph-Augmented Multi-Agent Framework for Evidence-Centric Cyber Forensic Investigation</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.54in 0.54in 0.56in 0.54in;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 9.1pt;
+    line-height: 1.26;
+    color: #111111;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  .paper-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .paper-title {
+    font-size: 17.5pt;
+    font-weight: bold;
+    line-height: 1.16;
+    margin: 0 0 6px 0;
+    color: #000000;
+  }
+  .paper-subtitle {
+    font-size: 9.8pt;
+    font-style: italic;
+    color: #333333;
+    margin: 0 0 4px 0;
+  }
+  .paper-meta {
+    font-size: 8.8pt;
+    color: #222222;
+    margin: 0;
+  }
+  .two-col {
+    column-count: 2;
+    column-gap: 0.24in;
+    text-align: justify;
+  }
+  .abstract-block {
+    margin-bottom: 6px;
+  }
+  .abstract-title {
+    font-weight: bold;
+    font-style: italic;
+  }
+  .keywords-block {
+    margin-bottom: 8px;
+    font-size: 8.8pt;
+  }
+  .keywords-title {
+    font-weight: bold;
+    font-style: italic;
+  }
+  h2.section-head {
+    font-size: 10pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 10px 0 5px 0;
+    break-after: avoid;
+  }
+  h3.sub-head {
+    font-size: 9.2pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 7px 0 3px 0;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 5px 0;
+    text-indent: 1.2em;
+  }
+  p.no-indent {
+    text-indent: 0;
+  }
+  ul, ol {
+    margin: 3px 0 5px 0;
+    padding-left: 15px;
+  }
+  li {
+    margin-bottom: 2.5px;
+  }
+  .eq-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px 0;
+    break-inside: avoid;
+  }
+  .eq-expr {
+    flex: 1;
+    text-align: center;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 8.9pt;
+  }
+  .eq-num {
+    width: 24px;
+    text-align: right;
+    font-size: 8.8pt;
+  }
+  .fig-box {
+    text-align: center;
+    margin: 7px 0;
+    break-inside: avoid;
+  }
+  .fig-box img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #d1d5db;
+  }
+  .caption {
+    font-size: 8pt;
+    color: #111111;
+    margin-top: 3px;
+    text-align: center;
+  }
+  .table-wrap {
+    margin: 7px 0;
+    break-inside: avoid;
+  }
+  .table-title {
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  table.ieee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.1pt;
+    text-align: left;
+  }
+  table.ieee-table th,
+  table.ieee-table td {
+    padding: 2.5px 3px;
+    border-bottom: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  table.ieee-table thead th {
+    border-top: 1.4px solid #111111;
+    border-bottom: 1.4px solid #111111;
+    font-weight: bold;
+    background: #f8fafc;
+  }
+  table.ieee-table tbody tr:last-child td {
+    border-bottom: 1.4px solid #111111;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ref-list {
+    font-size: 7.8pt;
+    line-height: 1.18;
+    padding-left: 0;
+    list-style: none;
+  }
+  .ref-list li {
+    margin-bottom: 2.5px;
+    padding-left: 20px;
+    text-indent: -20px;
+    text-align: left;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.9pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="paper-header">
+  <div class="paper-title">TRACE: A Verifiable Graph-Augmented Multi-Agent Framework for Evidence-Centric Cyber Forensic Investigation</div>
+  <div class="paper-subtitle">An Agentic Graph-Based Framework for Unified Security Investigation</div>
+  <div class="paper-meta">Department of Computer Science and Engineering &bull; TRACE Forensics Research</div>
+</div>
+
+<div class="two-col">
+
+  <div class="abstract-block">
+    <p class="no-indent"><span class="abstract-title">Abstract&mdash;</span>Digital forensics and incident response (DFIR) across heterogeneous endpoint, authentication, and network telemetry is critical for reconstructing multi-stage cyber intrusions. Within automated security operations, graph-augmented retrieval and large language model (LLM) agents increasingly support investigators by linking disparate artifacts across hosts, processes, users, and external infrastructure. More specifically, verifiable evidence-centric multi-agent investigation seeks to guarantee that every reconstructed attack claim remains strictly anchored to immutable source records and symbolic security constraints. Existing investigative systems rely on rule-based Security Information and Event Management (SIEM) triage, standalone dense vector Retrieval-Augmented Generation (RAG), or unverified LLM multi-agent workflows. These approaches exhibit structural flaws: isolated deterministic rules fail to capture multi-hop causal chains, dense vector RAG fragments chronological and structural entity lineage across documents, and unverified agent pipelines emit plausible hypotheses lacking formal provenance or contradiction detection, increasing the risk of unsupported investigative conclusions. To resolve these gaps, this paper presents TRACE, an operational cyber forensic workstation integrating SHA-256 chain-of-custody ingestion, multi-format parsing, deterministic knowledge graph construction, hybrid semantic-plus-graph retrieval, a five-agent state-machine orchestrator, and a Z3 Satisfiability Modulo Theories (SMT) symbolic verifier paired with transparent forensic triage scoring and human-in-the-loop review. Evaluated across four multi-format forensic cases totaling 363 normalized events (79 attack events and 284 benign records), TRACE achieves 1.0000 attack recall, 0.9410 evidence coverage, 1.0000 evidence traceability, and 1.0000 six-part explanation completeness in 1,205.5 ms average execution time, verifying 36 of 40 extracted claims (0.8917 macro verification rate) while isolating 2 partially supported, 1 unsupported, and 1 contradicted claim.</p>
+  </div>
+
+  <div class="keywords-block">
+    <p class="no-indent"><span class="keywords-title">Index Terms&mdash;</span>Digital forensics, GraphRAG, multi-agent orchestration, formal verification, Z3 SMT solver, knowledge graph, provenance, MITRE ATT&amp;CK.</p>
+  </div>
+
+  <h2 class="section-head">I. Introduction</h2>
+
+  <h3 class="sub-head">A. Background and Motivation</h3>
+  <p>Modern enterprise intrusions routinely chain legitimate operating system utilities&mdash;such as Office applications spawning <code>powershell.exe</code>, scheduled task persistence, and encrypted outbound transfers&mdash;with credential harvesting and lateral movement across hosts [18]. These living-off-the-land (LotL) behaviors stress indicator-based detection because individual benign utilities only become demonstrably malicious when viewed through process lineage, user sessions, and temporal ordering [1].</p>
+  <p>To accelerate cyber investigation, researchers have combined Knowledge Graphs (KGs) with Retrieval-Augmented Generation (GraphRAG) [4], [5] and tool-using LLM agents [12], [13]. However, security-critical software introduces boundary vulnerabilities, prompt-injection risks, and unsupported outputs when reasoning is unconstrained by formal checks [2], [3], [10], [14]. In digital forensics, an unsupported inference presented as established fact corrupts incident scoping and downstream remediation.</p>
+
+  <h3 class="sub-head">B. Problem Statement</h3>
+  <p>Conventional triage pipelines score single events independently, hiding cross-artifact causal paths across Sysmon XML, authentication text logs, proxy CSV exports, and structured JSONL telemetry. Dense vector RAG surfaces semantically similar records [16], [17] but cannot reliably traverse multi-hop relationships or count corpus-wide interactions [1]. Conversely, unconstrained conversational agents can fabricate relationships or overstate threat attributions when evidence is missing or contradictory.</p>
+  <p>The core research question addressed by TRACE is whether every significant forensic finding generated during multi-agent GraphRAG investigation can be decomposed into structured claims, linked deterministically to immutable source records, symbolically checked against multi-precondition security rules using Z3 [15], and scored transparently for human analyst disposition.</p>
+
+  <h3 class="sub-head">C. Objectives and Contributions</h3>
+  <p>The primary objective of this work is the end-to-end engineering and empirical evaluation of TRACE without fabricated outputs. The key contributions are:</p>
+  <ul>
+    <li><strong>Custody-Preserving Ingestion &amp; Normalization:</strong> Immutable SHA-256 raw byte storage, strict multi-format adapters (<code>.json</code>, <code>.jsonl</code>, <code>.csv</code>, <code>.xml</code> with XXE blocking, <code>.evtx</code>, and <code>.log</code>), and auditable rejection tracking.</li>
+    <li><strong>Hybrid Provenance GraphRAG:</strong> Deterministic extraction of 9 entity types and 8 directed relationship types into a Neo4j/NetworkX backend, fused with <code>BAAI/bge-small-en-v1.5</code> FAISS search via an explicit weighted ranking function.</li>
+    <li><strong>Controlled State-Machine Multi-Agent Pipeline:</strong> Five specialized agents (Evidence, Timeline, Threat Analysis, Graph Investigation, and MITRE ATT&amp;CK) constrained to seven read-only audited tools with conditional halting on insufficient evidence.</li>
+    <li><strong>Symbolic Z3 Verification &amp; Explainability:</strong> Deterministic claim triple extraction, provenance chain assembly, Z3 SMT rule verification across five states, a non-calibrated 0&ndash;100 Forensic Triage Risk Score, and empirical evaluation across five baselines.</li>
+  </ul>
+
+  <h2 class="section-head">II. Related Work</h2>
+
+  <h3 class="sub-head">A. Security Analysis and Formal Guardrails for AI Agents</h3>
+  <p>LLM agents operating alongside system APIs expand software attack surfaces through unsafe tool boundaries and indirect prompt injection [10], [14]. Zhang et al. introduced <em>Agent Audit</em> [2], analyzing Python agent code and MCP deployment artifacts via AST taint propagation and confidence tiering across the OWASP Agentic Security Initiative Top 10 [14]. While Agent Audit enforces static pre-deployment safety checks, it does not inspect runtime multi-source forensic telemetry.</p>
+  <p>Balunovi&#263; et al. [3] demonstrated that statistical prompt-injection classifiers suffer high false-negative rates under adversarial evasion and proposed formal trace security analyzers grounded in Information Flow Analysis [11]. Their policy language monitors ordered agent tool traces using relational predicates and flow operators. TRACE transfers this formal verification philosophy from runtime tool-call policing into retrospective digital forensic claim validation using Z3 [15].</p>
+
+  <h3 class="sub-head">B. Cyber Intelligence GraphRAG and Threat Hunting</h3>
+  <p>Microsoft&rsquo;s GraphRAG [4] models unstructured corpora as entity-relation networks rather than isolated text chunks, while Xiang et al. [5] analyzed structural trade-offs between sparse graphs and flat vector retrieval. In cybersecurity, CTINexus [6] and MALOnt [7] established domain ontologies and entity alignment for cyber threat intelligence (CTI). Building on the TaHiTI hunting loop [8] and DeTT&amp;CT telemetry mapping [9], Heald introduced <em>chatAPT</em> [1], showing across five organizational profiles that dual-retrieval GraphRAG plus deterministic tools improves hypothesis specificity and falsifiability over standalone LLM reasoning, while highlighting risks when graph coverage is sparse.</p>
+
+  <h3 class="sub-head">C. Research Gap</h3>
+  <p>Prior works either verify agent code statically [2], police agent tool execution against policy rules [3], or synthesize proactive threat-hunting hypotheses over CTI reports [1]. Few integrated systems ingest multi-format host and network forensic logs, execute controlled multi-agent GraphRAG investigation, symbolically verify resulting claims against observed log preconditions using an SMT solver, and expose contradictory or unsupported claims cleanly to a human analyst workstation.</p>
+
+  <h2 class="section-head">III. System Architecture and Methodology</h2>
+
+  <h3 class="sub-head">A. Overall System Architecture</h3>
+  <p>TRACE is implemented as a modular full-stack platform comprising 117 Python backend source files (17,393 lines) built on FastAPI and SQLAlchemy, paired with 49 TypeScript/React frontend source files (7,933 lines). As shown in Fig. 1, data progresses strictly through four isolated stages: (1) evidence acquisition and deterministic triage, (2) knowledge graph and FAISS vector indexing with hybrid retrieval, (3) state-machine multi-agent investigation, and (4) claim extraction, Z3 verification, explainability generation, and human analyst review.</p>
+
+  <div class="fig-box">
+    <img src="trace_architecture.png" alt="TRACE Single-Column Four-Stage Architecture Diagram">
+    <div class="caption">Fig. 1. Four-stage modular single-column architecture of the TRACE framework, illustrating custody preservation, hybrid GraphRAG fusion, multi-agent orchestration, and Z3 verification.</div>
+  </div>
+
+  <h3 class="sub-head">B. Acquisition, Normalization, and Initial Triage</h3>
+  <p>Uploaded artifacts undergo extension, MIME, and bounded-size validation, followed by SHA-256 digest computation and immutable raw storage separate from derived database tables. Malformed lines and unsupported binaries (e.g., <code>.pcap</code>, <code>.exe</code>) are explicitly logged as rejected rather than dropped or executed. Accepted records are normalized into a canonical schema preserving timestamps, host, user, source/destination IPs, process lineage, command lines, file paths, hashes, and raw-event references.</p>
+  <p>Each normalized event <i>e</i> receives an initial prioritization heuristic over an 8-rule versioned registry &#8475;<sub>triage</sub> (weights: encoded command 35, remote download 30, Office macro dropper 30, LOLBin execution 25, login failure burst 25, C2 port 20, external IP 15, single login failure 10):</p>
+  <div class="eq-row">
+    <div class="eq-expr"><i>S</i><sub>init</sub>(<i>e</i>) = min( 100 , &sum;<sub><i>r</i> &isin; &#8475;<sub>triage</sub></sub> <i>w<sub>r</sub></i> &middot; I[<i>r</i>(<i>e</i>)] )</div>
+    <div class="eq-num">(1)</div>
+  </div>
+  <p class="no-indent">Scores map deterministically to severity tiers (<code>critical</code> &ge; 70, <code>high</code> &ge; 45, <code>medium</code> &ge; 20, <code>low</code> &gt; 0, <code>informational</code> = 0) with matched rule identifiers recorded for auditability.</p>
+
+  <h3 class="sub-head">C. Knowledge Graph and Hybrid GraphRAG Retrieval</h3>
+  <p>To preserve cross-event context without LLM extraction costs at ingest time, TRACE deterministically extracts 9 entity types (<code>USER</code>, <code>HOST</code>, <code>PROCESS</code>, <code>FILE</code>, <code>IP_ADDRESS</code>, <code>DOMAIN</code>, <code>HASH</code>, <code>SESSION</code>, <code>EVENT</code>) and 8 provenance-tagged relationship types (<code>logged_into</code>, <code>executed</code>, <code>spawned</code>, <code>created</code>, <code>connected_to</code>, <code>downloaded</code>, <code>modified</code>, and identity/session links) into a dual-backend abstraction supporting Neo4j with a SQLAlchemy+NetworkX development store.</p>
+  <p>In parallel, provenance-linked event and relationship summaries are embedded locally using <code>BAAI/bge-small-en-v1.5</code> [17] into per-investigation FAISS <code>IndexIDMap2(IndexFlatIP)</code> indexes [16] with drift/SHA verification. During hybrid retrieval, an independent graph leg resolves query seeds <i>u</i> and computes path score <i>p</i>(<i>u</i>, <i>r</i>) over hop count <i>h</i> and relationship prior <i>w</i><sub>rel</sub>(<i>r</i>) &isin; [0.5, 1.0]:</p>
+  <div class="eq-row">
+    <div class="eq-expr"><i>p</i>(<i>u</i>, <i>r</i>) = <i>q</i><sub>match</sub>(<i>u</i>) &middot; [ 1 / (1 + <i>h</i>) ] &middot; <i>w</i><sub>rel</sub>(<i>r</i>)</div>
+    <div class="eq-num">(2)</div>
+  </div>
+  <p class="no-indent">where <i>q</i><sub>match</sub>(<i>u</i>) is 1.0 for exact/case-insensitive matches and 0.8 for process stems. Multiple distinct seeds <i>S</i>(<i>x</i>) hitting record <i>x</i> add bonus &beta; = 0.25:</p>
+  <div class="eq-row">
+    <div class="eq-expr"><i>g</i>(<i>x</i>) = min( 1 , max<sub>(<i>u</i>,<i>r</i>)&isin;<i>P</i>(<i>x</i>)</sub> <i>p</i>(<i>u</i>, <i>r</i>) + &beta; &middot; (|<i>S</i>(<i>x</i>)| &minus; 1) )</div>
+    <div class="eq-num">(3)</div>
+  </div>
+  <p class="no-indent">Semantic similarity and graph relevance combine with triage severity factor <i>f</i><sub>sev</sub>(<i>x</i>) &isin; {1.0, 0.75, 0.5, 0.25, 0.0} via convex weights (&alpha;<sub><i>s</i></sub> = 0.5, &alpha;<sub><i>g</i></sub> = 0.4, &alpha;<sub><i>m</i></sub> = 0.1):</p>
+  <div class="eq-row">
+    <div class="eq-expr"><i>H</i>(<i>x</i>) = &alpha;<sub><i>s</i></sub> &middot; clip(cos(<b>q</b>, <b>d</b><sub><i>x</i></sub>), 0, 1) + &alpha;<sub><i>g</i></sub> &middot; <i>g</i>(<i>x</i>) + &alpha;<sub><i>m</i></sub> &middot; <i>f</i><sub>sev</sub>(<i>x</i>)</div>
+    <div class="eq-num">(4)</div>
+  </div>
+
+  <h3 class="sub-head">D. Controlled Multi-Agent Investigation Orchestrator</h3>
+  <p>Rather than unconstrained agent conversation [13], TRACE executes a deterministic state machine (inspired by [12]): <i>Evidence Agent</i> &rarr; [conditional gate] &rarr; <i>Timeline Agent</i> &rarr; <i>Threat Analysis Agent</i> &rarr; <i>Graph Investigation Agent</i> &rarr; <i>MITRE ATT&amp;CK Agent</i>. If the Evidence Agent retrieves insufficient evidence, downstream agents are skipped. Agents access case data solely through seven logged, read-only tools (<code>search_evidence</code>, <code>search_graph</code>, <code>get_entity</code>, <code>get_related_events</code>, <code>get_timeline</code>, <code>get_attack_paths</code>, <code>get_mitre_technique</code>). Every run records provider mode (deterministic synthesis or external OpenAI-compatible LLM) and per-agent <code>AgentTrace</code> latency and evidence IDs.</p>
+
+  <h3 class="sub-head">E. Formal Z3 Verification, Explainability, and Triage Scoring</h3>
+  <p><code>ClaimExtractor</code> decomposes each candidate finding into structured triples (<code>claim_id</code>, <code>subject</code>, <code>predicate</code>, <code>object</code>, <code>timestamp_range</code>, <code>evidence_ids</code>) matched to formal rules <i>R<sub>k</sub></i> (Table III). <code>EvidenceChecker</code> resolves cited events against SHA-256 provenance and checks domain preconditions and explicit contradictions. <code>Z3SymbolicVerifier</code> encodes required preconditions <i>C<sub>k</sub></i> and contradiction flag &chi;(<i>c</i>) into <code>z3.Solver()</code> [15]:</p>
+  <div class="eq-row">
+    <div class="eq-expr">&Phi;<sub>rule</sub>(<i>c</i>) &hArr; ( &bigwedge;<sub><i>p</i>&isin;<i>C<sub>k</sub></i></sub> <i>p</i>(<i>c</i>) ) &and; &not;&chi;(<i>c</i>)</div>
+    <div class="eq-num">(5)</div>
+  </div>
+  <p class="no-indent">Each claim receives one of five explicit states: <code>SUPPORTED</code> (<code>VERIFIED</code> badge), <code>PARTIALLY_SUPPORTED</code> (<code>WARNING</code>), <code>UNSUPPORTED</code> (<code>UNVERIFIED</code>), <code>CONTRADICTED</code> (<code>CONTRADICTED</code>), or <code>INSUFFICIENT_EVIDENCE</code>. No rule returns <code>SUPPORTED</code> from an isolated indicator when multi-condition preconditions are defined. Each verified finding generates a six-part grounded explanation (what happened, why believed, supporting evidence, connecting relationships, verified rules, and uncertainties).</p>
+  <p>TRACE computes a transparent, non-calibrated <i>Forensic Triage Risk Score</i> (0&ndash;100) uniting severity base <i>B</i><sub>sev</sub> &isin; {35, 25, 15, 8, 0}, evidence count <i>N<sub>e</sub></i>, graph relationships <i>N<sub>r</sub></i>, MITRE mappings <i>N<sub>m</sub></i>, verification adjustment <i>B</i><sub>ver</sub> &isin; {+12, +4, 0, &minus;20}, confidence &gamma; &isin; [0, 1], temporal correlation I<sub>&tau;</sub>, missing preconditions <i>M</i><sub>miss</sub>, and contradictions <i>K</i><sub>contra</sub>:</p>
+  <div class="eq-row">
+    <div class="eq-expr" style="line-height: 1.35;"><i>R</i><sub>triage</sub>(<i>c</i>) = clip(<i>B</i><sub>sev</sub> + min(20, 5<i>N<sub>e</sub></i>) + min(15, 5<i>N<sub>r</sub></i>) + min(10, 5<i>N<sub>m</sub></i>)<br>+ <i>B</i><sub>ver</sub> + round(8&gamma;) + 5I<sub>&tau;</sub> &minus; 5<i>M</i><sub>miss</sub> &minus; 15<i>K</i><sub>contra</sub>, 0, 100)</div>
+    <div class="eq-num">(6)</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-title">TABLE I. Experimental &amp; System Configuration</div>
+    <table class="ieee-table">
+      <thead>
+        <tr><th>Parameter</th><th>Configuration / Implementation Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Backend / API</td><td>Python 3.12, FastAPI, SQLAlchemy 2, Alembic (0009)</td></tr>
+        <tr><td>Frontend UI</td><td>React 18, TypeScript, React Flow, Tailwind CSS</td></tr>
+        <tr><td>Vector Engine</td><td>FAISS <code>IndexFlatIP</code> + <code>BAAI/bge-small-en-v1.5</code> (384-d)</td></tr>
+        <tr><td>Graph Engine</td><td>Neo4j abstraction / SQLAlchemy + NetworkX fallback</td></tr>
+        <tr><td>Hybrid Weights</td><td>&alpha;<sub><i>s</i></sub>=0.50, &alpha;<sub><i>g</i></sub>=0.40, &alpha;<sub><i>m</i></sub>=0.10 (&beta;=0.25, depth&le;2)</td></tr>
+        <tr><td>Symbolic Engine</td><td>Z3 SMT Solver (<code>z3-solver</code>), 9 formal security rules</td></tr>
+        <tr><td>Eval Scope</td><td>4 multi-format cases, 12 log files, <i>k</i>=15 cutoff</td></tr>
+        <tr><td>Agent Mode</td><td>Deterministic grounded synthesis (offline reproducible)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-title">TABLE II. Benchmark Dataset Inventory &amp; Ingestion Telemetry</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Case ID</th>
+          <th>Formats</th>
+          <th class="num">Ev (A/B)</th>
+          <th class="num">Rej</th>
+          <th class="num">Ent/Edg</th>
+          <th class="num">Vec</th>
+          <th class="num">Ing/Idx (ms)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>CASE-2026-001</code></td><td>CSV,XML,JSONL</td><td class="num">101 (17/84)</td><td class="num">0</td><td class="num">113/157</td><td class="num">258</td><td class="num">765/9,338</td></tr>
+        <tr><td><code>CASE-2026-002</code></td><td>JSON,LOG,XML</td><td class="num">85 (25/60)</td><td class="num">0</td><td class="num">55/73</td><td class="num">158</td><td class="num">412/5,106</td></tr>
+        <tr><td><code>CASE-2026-003</code></td><td>CSV,LOG,JSONL</td><td class="num">85 (13/72)</td><td class="num">1</td><td class="num">56/78</td><td class="num">163</td><td class="num">482/5,031</td></tr>
+        <tr><td><code>CASE-2026-004</code></td><td>CSV,LOG,JSON</td><td class="num">92 (24/68)</td><td class="num">0</td><td class="num">32/44</td><td class="num">136</td><td class="num">353/5,435</td></tr>
+        <tr><td><strong>Total (4)</strong></td><td><strong>12 Files</strong></td><td class="num"><strong>363 (79/284)</strong></td><td class="num"><strong>1</strong></td><td class="num"><strong>256/352</strong></td><td class="num"><strong>715</strong></td><td class="num"><strong>2,012/24,910</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-title">TABLE III. Formal Z3 Cybersecurity Verification Rules</div>
+    <table class="ieee-table">
+      <thead>
+        <tr><th>Rule ID</th><th>Required Conditions (Conjunction)</th><th>MITRE</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>R-MACRO-PS-001</code></td><td>Events, prov., Office parent, <code>spawned</code> edge</td><td>T1204.002</td></tr>
+        <tr><td><code>R-PS-ENC-001</code></td><td>Events, prov., PowerShell proc, encoded flag</td><td>T1059.001</td></tr>
+        <tr><td><code>R-C2-NET-001</code></td><td>Events, prov., public IP/URL, <code>connected_to</code></td><td>T1071.001</td></tr>
+        <tr><td><code>R-DL-STAGE-001</code></td><td>Events, prov., download marker, target file</td><td>T1105</td></tr>
+        <tr><td><code>R-CRED-001</code></td><td>Events, prov., cred tool indicator, <code>executed</code></td><td>T1003</td></tr>
+        <tr><td><code>R-PERSIST-001</code></td><td>Events, prov., startup/autostart file path</td><td>T1547.001</td></tr>
+        <tr><td><code>R-AUTH-FAIL-001</code></td><td>Events, prov., failed authentication events</td><td>T1110</td></tr>
+        <tr><td><code>R-CHAIN-001</code></td><td>Events, prov., &ge;2 ordered events, &ge;2 edges</td><td>Multi-stage</td></tr>
+        <tr><td><code>R-OBS-001</code></td><td>Supporting events &amp; valid SHA-256 prov.</td><td>Observation</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-head">IV. Experimental Setup and Metrics</h2>
+
+  <h3 class="sub-head">A. Dataset Design and Evaluation Environment</h3>
+  <p>System configuration is detailed in Table I. To evaluate multi-source correlation under background noise without synthetic placeholder metrics, TRACE was tested on four complete forensic datasets archived in the repository (Table II): phishing macro C2 (Case 1), password spray with Mimikatz and lateral movement (Case 2), insider archive staging and cloud exfiltration (Case 3), and Linux SSH brute force with webshell and reverse shell (Case 4). Case 3 intentionally embeds one corrupted JSON record in <code>workstation_edr.jsonl</code> to verify non-silent parser rejection. All runs executed locally on CPU using the cached <code>BAAI/bge-small-en-v1.5</code> model and isolated SQLite/FAISS stores.</p>
+
+  <h3 class="sub-head">B. Evaluated Baselines and Quantitative Metrics</h3>
+  <p>TRACE&rsquo;s <code>EvaluationRunner</code> compares five incremental pipelines over identical queries and cases:</p>
+  <ol>
+    <li><strong>Rule-Based Triage:</strong> Deterministic rules (1) filtering events with <i>S</i><sub>init</sub>(<i>e</i>) &ge; 20 or matched rules.</li>
+    <li><strong>Vector RAG:</strong> Standalone FAISS semantic search (top <i>k</i> = 15) over indexed documents.</li>
+    <li><strong>Hybrid GraphRAG:</strong> Dual semantic + graph fusion via (2)&ndash;(4) (top <i>k</i> = 15).</li>
+    <li><strong>Multi-Agent GraphRAG:</strong> Five-agent state-machine synthesis without symbolic verification.</li>
+    <li><strong>TRACE Verified:</strong> Full multi-agent pipeline with <code>ClaimExtractor</code>, <code>EvidenceChecker</code>, Z3 verification (5), six-part explanation, and triage scoring (6).</li>
+  </ol>
+  <p>For ground-truth attack events <i>G</i> and retrieved/cited events <i>P</i>, <code>evaluation/metrics.py</code> computes Detection Precision |<i>P</i> &cap; <i>G</i>|/|<i>P</i>|, Recall |<i>P</i> &cap; <i>G</i>|/|<i>G</i>|, <i>F</i><sub>1</sub> score, Recall@15, and Mean Reciprocal Rank (MRR). Grounding quality is measured via Verification Rate (proportion rated <code>SUPPORTED</code>), Unsupported Rate (proportion rated <code>UNSUPPORTED</code>, <code>CONTRADICTED</code>, or <code>INSUFFICIENT_EVIDENCE</code>), Evidence Coverage, Evidence Traceability (SHA-256 provenance), and Explanation Completeness (6 required keys).</p>
+
+  <div class="table-wrap">
+    <div class="table-title">TABLE IV. Detection, Retrieval &amp; Latency Across Five Baselines (MRR = 1.0000 for All Runs)</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Method / Case</th>
+          <th class="num">Prec.</th>
+          <th class="num">Rec.</th>
+          <th class="num">F1</th>
+          <th class="num">R@15</th>
+          <th class="num">Cov.</th>
+          <th class="num">ms</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Rule Triage (Mean)</td><td class="num">0.649</td><td class="num">0.811</td><td class="num">0.667</td><td class="num">0.635</td><td class="num">0.330</td><td class="num">0.0</td></tr>
+        <tr><td>Vector RAG (Mean)</td><td class="num">0.873</td><td class="num">0.669</td><td class="num">0.744</td><td class="num">0.669</td><td class="num">0.161</td><td class="num">111.2</td></tr>
+        <tr><td>Hybrid GraphRAG (Mean)</td><td class="num">0.667</td><td class="num">0.568</td><td class="num">0.603</td><td class="num">0.568</td><td class="num">0.164</td><td class="num">493.5</td></tr>
+        <tr><td>Multi-Agent GR (Mean)</td><td class="num">0.230</td><td class="num">1.000</td><td class="num">0.371</td><td class="num">0.524</td><td class="num">0.941</td><td class="num">817.5</td></tr>
+        <tr><td><strong>TRACE Verified (Mean)</strong></td><td class="num"><strong>0.230</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>0.371</strong></td><td class="num"><strong>0.524</strong></td><td class="num"><strong>0.941</strong></td><td class="num"><strong>1205.5</strong></td></tr>
+        <tr><td>&nbsp;&nbsp;CASE-2026-001 (Phish)</td><td class="num">0.179</td><td class="num">1.000</td><td class="num">0.304</td><td class="num">0.294</td><td class="num">0.941</td><td class="num">1330</td></tr>
+        <tr><td>&nbsp;&nbsp;CASE-2026-002 (Mimikatz)</td><td class="num">0.294</td><td class="num">1.000</td><td class="num">0.455</td><td class="num">0.560</td><td class="num">1.000</td><td class="num">1067</td></tr>
+        <tr><td>&nbsp;&nbsp;CASE-2026-003 (Insider)</td><td class="num">0.186</td><td class="num">1.000</td><td class="num">0.313</td><td class="num">0.615</td><td class="num">0.824</td><td class="num">1431</td></tr>
+        <tr><td>&nbsp;&nbsp;CASE-2026-004 (Webshell)</td><td class="num">0.261</td><td class="num">1.000</td><td class="num">0.414</td><td class="num">0.625</td><td class="num">1.000</td><td class="num">994</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fig-box">
+    <img src="trace_eval_chart.png" alt="Single-Column Macro-Average Baseline Comparison Chart">
+    <div class="caption">Fig. 2. Single-column macro-average comparison across 4 cases (363 events), contrasting retrieval/detection trade-offs with TRACE verification (0.8917) and explanation completeness (1.0000).</div>
+  </div>
+
+  <h2 class="section-head">V. Results and Discussion</h2>
+
+  <h3 class="sub-head">A. Detection and Retrieval Trade-offs</h3>
+  <p>Table IV and Fig. 2 summarize comparative performance. All five methods achieved 1.0000 MRR across every case, confirming top-ranked evidence relevance. Rule-based triage runs instantaneously (0 ms) with 0.8111 mean recall, but suffers low precision on noisy multi-source Windows and insider logs (0.2889 on Case 1 and 0.3056 on Case 3) and provides zero cross-event lineage.</p>
+  <p>Vector RAG attains the highest top-15 precision (0.8731) and <i>F</i><sub>1</sub> (0.7441) in 111.2 ms, yet retrieves only a narrow slice of each intrusion (mean evidence coverage 0.1612 and recall 0.6694). Hybrid GraphRAG raises Case 1 recall from 0.5294 (Vector RAG) to 0.8235 with 1.0000 precision (<i>F</i><sub>1</sub> = 0.9032) by walking the Winword-to-PowerShell-to-C2 graph. However, on Case 4 (Linux auditd/SSH logs), GraphRAG Recall@15 dropped to 0.0833 because query tokens resolved fewer overlapping graph seeds in the top-15 window&mdash;consistent with prior GraphRAG findings on sparse entity alignment [1], [5].</p>
+
+  <h3 class="sub-head">B. Multi-Agent Completeness and Z3 Claim Verification</h3>
+  <p>Both multi-agent pipelines achieved 1.0000 (100%) attack recall (79/79 ground-truth attack events recovered) and 0.9410 mean evidence coverage by combining semantic hits, chronological timelines, and graph walks. Their lower set-level precision (0.2299) reflects intentional inclusion of contextual neighborhood events (e.g., baseline logins) referenced across findings rather than narrow threshold filtering.</p>
+  <p>Unverified Multi-Agent GraphRAG exhibits 0.0000 formal verification and 0.0000 explanation completeness. Enabling TRACE verification decomposes agent findings into 40 explicit logical claims across all four cases (Table V) in under 400 ms overhead (1,205.5 ms total). Z3 checked every claim in <code>sat</code> time: 36 satisfied all multi-condition rules (<code>SUPPORTED</code>, 0.8917 macro rate), 2 triggered <code>PARTIALLY_SUPPORTED</code> warnings (Case 1 and Case 4 <code>R-DL-STAGE-001</code>), 1 insider exfiltration claim in Case 3 was marked <code>UNSUPPORTED</code> because outbound upload telemetry lacked malware download preconditions, and 1 credential claim in Case 2 (<code>CLM-35CB97556D</code>) was caught as <code>CONTRADICTED</code>, lowering its Triage Risk Score from 87&ndash;95 to 35 via (6).</p>
+
+  <div class="table-wrap">
+    <div class="table-title">TABLE V. Verification Metrics, Z3 Verdicts &amp; Triage Scores</div>
+    <table class="ieee-table">
+      <thead>
+        <tr>
+          <th>Case / Baseline</th>
+          <th class="num">Clm</th>
+          <th>S/P/U/C</th>
+          <th class="num">Verif.</th>
+          <th class="num">Trace</th>
+          <th class="num">Expl.</th>
+          <th class="num">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Baselines 1&ndash;3 (Mean)</td><td class="num">0</td><td>0/0/0/0</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">&mdash;</td></tr>
+        <tr><td>Multi-Agent GR (Mean)</td><td class="num">6.0</td><td>unverified</td><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.000</td><td class="num">&mdash;</td></tr>
+        <tr><td><code>CASE-2026-001</code></td><td class="num">12</td><td>11/1/0/0</td><td class="num">0.917</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">84&ndash;100</td></tr>
+        <tr><td><code>CASE-2026-002</code></td><td class="num">12</td><td>11/0/0/1</td><td class="num">0.917</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">35&ndash;95</td></tr>
+        <tr><td><code>CASE-2026-003</code></td><td class="num">6</td><td>5/0/1/0</td><td class="num">0.833</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">72&ndash;94</td></tr>
+        <tr><td><code>CASE-2026-004</code></td><td class="num">10</td><td>9/1/0/0</td><td class="num">0.900</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">68&ndash;100</td></tr>
+        <tr><td><strong>TRACE Verified (Total)</strong></td><td class="num"><strong>40</strong></td><td><strong>36/2/1/1</strong></td><td class="num"><strong>0.892</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>1.000</strong></td><td class="num"><strong>35&ndash;100</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-head">C. Research Integrity Boundaries and Limitations</h3>
+  <p>TRACE does not claim that formal verification proves a real-world cyberattack occurred or eliminates AI hallucination. Rather, symbolic checking determines whether each structured claim satisfies implemented rules over available evidence, reducing unsupported claims through provenance enforcement. Current limitations include uncalibrated default retrieval/triage weights (&alpha;<sub><i>s</i></sub>, &alpha;<sub><i>g</i></sub>, &alpha;<sub><i>m</i></sub>), fixed SMT rule coverage, and evaluation under deterministic agent synthesis on four benchmark cases rather than high-volume enterprise streams or commercial LLM latency trials.</p>
+
+  <h2 class="section-head">VI. Conclusion and Future Work</h2>
+  <p>This paper presented TRACE, an operational digital forensic framework integrating SHA-256 chain-of-custody ingestion, Neo4j/NetworkX knowledge graphs, FAISS hybrid GraphRAG, controlled five-agent orchestration, Z3 SMT symbolic verification, and human-supervised analyst review. Evaluated empirically across four multi-format intrusion datasets (363 events), TRACE achieved 1.0000 attack recall, 0.8917 macro verification rate, 1.0000 provenance traceability, and 1.0000 explanation completeness in 1.21 s mean execution time while exposing partial, unsupported, and contradicted claims.</p>
+  <p>Future work will investigate empirical weight calibration for hybrid GraphRAG scoring, comparative evaluations across quantized local and frontier LLMs (extending [1]), expanded SMT rule templates covering cloud control planes, and multi-analyst user studies measuring triage efficiency.</p>
+
+  <h2 class="section-head">References</h2>
+  <ol class="ref-list">
+    <li>[1] R. Heald, &ldquo;Cyber Intelligence GraphRAGs for Behavioral Detection,&rdquo; Research Manuscript (<i>chatAPT</i>), May 2026.</li>
+    <li>[2] H. Zhang, Y. Nian, and Y. Zhao, &ldquo;Agent Audit: A Security Analysis System for LLM Agent Applications,&rdquo; <i>arXiv preprint arXiv:2603.22853v1</i>, Mar. 2026.</li>
+    <li>[3] M. Balunovi&#263;, L. Beurer-Kellner, M. Fischer, and M. Vechev, &ldquo;AI Agents with Formal Security Guarantees,&rdquo; in <i>Proc. 41st Int. Conf. Mach. Learn. (ICML)</i>, PMLR 235, Vienna, Austria, 2024.</li>
+    <li>[4] D. Edge et al., &ldquo;From Local to Global: A GraphRAG Approach to Query-Focused Summarization,&rdquo; <i>arXiv preprint arXiv:2404.16130</i>, Apr. 2024.</li>
+    <li>[5] Z. Xiang et al., &ldquo;When to Use Graphs in RAG: A Comprehensive Analysis for Graph Retrieval-Augmented Generation,&rdquo; Jun. 2025.</li>
+    <li>[6] Y. Cheng, O. Bajaber, S. Tsegai, D. Song, and P. Gao, &ldquo;CTINexus: Automatic Cyber Threat Intelligence Knowledge Graph Construction Using Large Language Models,&rdquo; <i>arXiv preprint arXiv:2410.21060</i>, Sep. 2025.</li>
+    <li>[7] N. Rastogi, S. Dutta, M. J. Zaki, A. Gittens, and C. Aggarwal, &ldquo;MALOnt: An Ontology for Malware Threat Intelligence,&rdquo; <i>arXiv preprint arXiv:2006.11446</i>, Jun. 2020.</li>
+    <li>[8] R. van Os, M. Bakker, R. Bouman, M. D. van Leeuwen, M. van der Kraan, W. Mentges, and A. Piers, &ldquo;TaHiTI: Targeted Hunting Integrating Threat Intelligence,&rdquo; Nederlandse Vereniging van Banken, Dec. 2018.</li>
+    <li>[9] M. Bakker and R. Boumen, &ldquo;DeTT&amp;CT: Mapping Your Blue Team to MITRE ATT&amp;CK,&rdquo; MB Secure, May 2019.</li>
+    <li>[10] K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz, &ldquo;Not What You&rsquo;ve Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection,&rdquo; in <i>Proc. 16th ACM Workshop Artif. Intell. Secur. (AISec)</i>, 2023, pp. 79&ndash;90, doi: 10.1145/3605764.3623985.</li>
+    <li>[11] A. Sabelfeld and A. C. Myers, &ldquo;Language-based information-flow security,&rdquo; <i>IEEE J. Sel. Areas Commun.</i>, vol. 21, no. 1, pp. 5&ndash;19, Jan. 2003.</li>
+    <li>[12] S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, &ldquo;ReAct: Synergizing Reasoning and Acting in Language Models,&rdquo; <i>arXiv preprint arXiv:2210.03629</i>, Oct. 2022.</li>
+    <li>[13] Q. Wu et al., &ldquo;AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework,&rdquo; <i>arXiv preprint arXiv:2308.08155</i>, Aug. 2023.</li>
+    <li>[14] OWASP Foundation, &ldquo;OWASP Top 10 for Agentic Applications,&rdquo; GenAI Security Project, Agentic Security Initiative (ASI), 2025.</li>
+    <li>[15] L. de Moura and N. Bj&oslash;rner, &ldquo;Z3: An Efficient SMT Solver,&rdquo; in <i>Tools and Algorithms for the Construction and Analysis of Systems (TACAS)</i>, LNCS 4963, Springer, 2008, pp. 337&ndash;340.</li>
+    <li>[16] M. Douze et al., &ldquo;The Faiss Library,&rdquo; <i>arXiv preprint arXiv:2401.08281</i>, Jan. 2024.</li>
+    <li>[17] N. Reimers and I. Gurevych, &ldquo;Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,&rdquo; in <i>Proc. Conf. Empirical Methods Natural Lang. Process. (EMNLP)</i>, 2019, pp. 3982&ndash;3992.</li>
+    <li>[18] Microsoft Threat Intelligence, &ldquo;Volt Typhoon Targets US Critical Infrastructure with Living-off-the-Land Techniques,&rdquo; May 2023.</li>
+  </ol>
+
+</div>
+</body>
+</html>

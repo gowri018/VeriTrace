@@ -1,0 +1,17 @@
+2026-04-08T17:30:00Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_0.cab log_source=FileAudit
+2026-04-08T17:32:20Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_1.cab log_source=FileAudit
+2026-04-08T17:34:40Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_2.cab log_source=FileAudit
+2026-04-08T17:37:00Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_3.cab log_source=FileAudit
+2026-04-08T17:39:20Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_4.cab log_source=FileAudit
+2026-04-08T17:41:40Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_5.cab log_source=FileAudit
+2026-04-08T17:44:00Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_6.cab log_source=FileAudit
+2026-04-08T17:46:20Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_7.cab log_source=FileAudit
+2026-04-08T17:48:40Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_8.cab log_source=FileAudit
+2026-04-08T17:51:00Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_9.cab log_source=FileAudit
+2026-04-08T17:53:20Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_10.cab log_source=FileAudit
+2026-04-08T17:55:40Z HOST-EXEC-09 event_type=file_creation user=admin_rpatel process=svchost.exe file_path=C:\Windows\SoftwareDistribution\Download\upd_11.cab log_source=FileAudit
+2026-04-08T18:56:12Z HOST-EXEC-09 event_type=file_creation user=dkumar process=explorer.exe file_path=C:\Users\dkumar\Documents\payroll_2026.csv log_source=FileAudit sha256=0a4cf2f40c194d043cca2c09a713ed7d96422ccdab42d5a88eb8c194e0a052b0
+2026-04-08T18:57:42Z HOST-EXEC-09 event_type=file_creation user=dkumar process=powershell.exe file_path=C:\Users\dkumar\Documents\q4_bundle.zip log_source=FileAudit sha256=e118da63bea47435a25e584c93935305f137f628f9d51a51899565757c556495
+2026-04-08T18:58:42Z HOST-EXEC-09 event_type=file_creation user=dkumar process=powershell.exe file_path=C:\Users\dkumar\Documents\customer_ledger.zip log_source=FileAudit sha256=f89578ff7dc22e28817b39ab957132ce43487c16a77f9b181587e09e8739c4b6
+2026-04-08T19:05:11Z HOST-EXEC-09 event_type=file_deleted user=dkumar process=cmd.exe command_line="cmd.exe /c del /f /q C:\Users\dkumar\Documents\q4_bundle.zip" file_path=C:\Users\dkumar\Documents\q4_bundle.zip log_source=FileAudit
+2026-04-08T19:05:20Z HOST-EXEC-09 event_type=file_deleted user=dkumar process=cmd.exe command_line="cmd.exe /c del /f /q C:\Users\dkumar\Documents\customer_ledger.zip" file_path=C:\Users\dkumar\Documents\customer_ledger.zip log_source=FileAudit

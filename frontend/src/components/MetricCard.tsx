@@ -7,21 +7,24 @@ interface Props {
   accent?: "cyan" | "amber" | "red" | "default";
 }
 
-const ACCENTS: Record<string, string> = {
-  cyan: "text-accent-cyan",
-  amber: "text-status-suspicious",
-  red: "text-status-critical",
-  default: "text-slate-300",
+const ACCENTS: Record<string, { icon: string; ring: string }> = {
+  cyan: { icon: "text-sky-300", ring: "bg-sky-500/15 border-sky-400/30" },
+  amber: { icon: "text-amber-300", ring: "bg-amber-500/15 border-amber-400/30" },
+  red: { icon: "text-rose-300", ring: "bg-rose-500/15 border-rose-400/30" },
+  default: { icon: "text-indigo-300", ring: "bg-indigo-500/10 border-indigo-400/25" },
 };
 
 export default function MetricCard({ label, value, icon: Icon, accent = "default" }: Props) {
+  const st = ACCENTS[accent] ?? ACCENTS.default;
   return (
-    <div className="panel panel-hover p-4 flex items-start justify-between">
+    <div className="panel panel-hover p-4 flex items-center justify-between gap-3">
       <div>
-        <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
-        <p className="text-2xl font-semibold mt-1 text-slate-100">{value}</p>
+        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">{label}</p>
+        <p className="text-2xl font-bold mt-1 text-slate-50 tabular-nums tracking-tight">{value}</p>
       </div>
-      <Icon size={20} className={ACCENTS[accent]} />
+      <div className={`w-10 h-10 rounded-2xl border flex items-center justify-center shrink-0 ${st.ring}`}>
+        <Icon size={18} className={st.icon} />
+      </div>
     </div>
   );
 }

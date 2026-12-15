@@ -46,7 +46,7 @@ class ConfigurationError(RuntimeError):
 
 
 class Settings(BaseSettings):
-    app_name: str = "VeriTrace API"
+    app_name: str = "TRACE API"
     api_prefix: str = "/api"
 
     environment: Literal["development", "test", "production"] = "development"
@@ -66,7 +66,8 @@ class Settings(BaseSettings):
     # Uploads
     upload_dir: str = "../data/uploads"
     max_upload_size_mb: int = Field(default=25, gt=0)
-    allowed_upload_extensions: str = ".json,.csv,.txt,.log"
+    allowed_upload_extensions: str = ".json,.jsonl,.csv,.txt,.log,.xml,.evtx"
+    rate_limit_per_minute: int = Field(default=120, ge=0, le=10000)
 
     # Embeddings (Phase 2.1): local sentence-transformers-compatible model.
     # `embedding_model_name` may be a Hugging Face model id or a local directory.
@@ -104,6 +105,24 @@ class Settings(BaseSettings):
     # Persistent vector indexes (Phase 2.2): one FAISS index file per investigation
     # under this directory (relative values resolve against backend/).
     vector_index_dir: str = "../data/vector_indexes"
+
+    # Knowledge Graph backend (Phase 2 Module 3): "auto" uses Neo4j when NEO4J_URI
+    # is configured and reachable, otherwise uses the SQLAlchemy + NetworkX graph store.
+    graph_backend: Literal["auto", "sqlalchemy", "neo4j"] = "auto"
+    neo4j_uri: str | None = None
+    neo4j_user: str | None = None
+    neo4j_password: str | None = Field(default=None, repr=False)
+    neo4j_database: str = "neo4j"
+
+    # LLM Abstraction (Phase 3): provider-agnostic configuration via environment variables.
+    # When no API key is set (or LLM_PROVIDER="deterministic"), runs in explicit deterministic
+    # development mode without fabricating LLM prose.
+    llm_provider: Literal["auto", "deterministic", "openai", "openai_compatible"] = "auto"
+    llm_model: str = "gpt-4o-mini"
+    llm_api_key: str | None = Field(default=None, repr=False)
+    llm_base_url: str = "https://api.openai.com/v1"
+    llm_temperature: float = Field(default=0.0, ge=0.0, le=1.0)
+    llm_timeout_seconds: float = Field(default=30.0, gt=0.0, le=300.0)
 
     # Content-type (MIME) validation. Declared MIME types are notoriously
     # inconsistent across browsers/clients, so each extension maps to a set
@@ -214,9 +233,12 @@ GENERIC_CONTENT_TYPES = {"", "application/octet-stream", "text/plain", "binary/o
 # supported extension, beyond the generic set above.
 ALLOWED_CONTENT_TYPES_BY_EXTENSION: dict[str, set[str]] = {
     ".json": {"application/json", "text/json"},
+    ".jsonl": {"application/json", "application/x-ndjson", "application/jsonl"},
     ".csv": {"text/csv", "application/csv", "application/vnd.ms-excel"},
     ".txt": set(),  # text/plain (generic) covers it
     ".log": {"text/x-log"},
+    ".xml": {"application/xml", "text/xml"},
+    ".evtx": {"application/x-ms-evtx", "application/vnd.ms-windows.evtx"},
 }
 
 

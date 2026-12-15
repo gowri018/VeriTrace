@@ -13,13 +13,15 @@ import logging
 import os
 import uuid
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import ALLOWED_CONTENT_TYPES_BY_EXTENSION, GENERIC_CONTENT_TYPES, get_settings
 from app.models.evidence_file import EvidenceFile
 from app.models.forensic_event import ForensicEvent
 from app.parsers.base_parser import EncodingError
-from app.parsers.parser_factory import get_parser_for_extension
+from app.parsers.parser_factory import PARSER_VERSION, get_parser_for_extension
+from app.services.audit_service import record_audit_event
 from app.services.entity_service import extract_entities_and_relationships
 from app.services.triage_service import triage_event
 from app.utils import try_parse_timestamp
@@ -98,8 +100,17 @@ def ingest_evidence_file(
         raise EvidenceValidationError("Refusing to write evidence outside the upload directory")
     with open(stored_path, "wb") as f:
         f.write(raw_bytes)
+    try:
+        os.chmod(stored_path, 0o444)
+    except OSError:
+        pass
 
     sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    prior_dup_id = db.scalar(
+        select(EvidenceFile.id)
+        .where(EvidenceFile.investigation_id == investigation_id, EvidenceFile.sha256 == sha256)
+        .order_by(EvidenceFile.uploaded_at.asc())
+    )
 
     evidence_file = EvidenceFile(
         investigation_id=investigation_id,
@@ -110,8 +121,14 @@ def ingest_evidence_file(
         content_type=(content_type or "").split(";")[0].strip() or None,
         size_bytes=len(raw_bytes),
         sha256=sha256,
+        parser_version=PARSER_VERSION,
+        duplicate_of_evidence_id=prior_dup_id,
         parse_status="pending",
     )
+    if prior_dup_id:
+        warnings.append(
+            f"Duplicate SHA-256 detected (matches earlier evidence '{prior_dup_id}'); preserved separately without overwriting."
+        )
     db.add(evidence_file)
     db.flush()  # get evidence_file.id without committing yet
 
@@ -195,6 +212,20 @@ def ingest_evidence_file(
         if events_created > 0:
             extract_entities_and_relationships(db, investigation_id, evidence_file_id=evidence_file.id)
 
+        record_audit_event(
+            db,
+            action="evidence.upload",
+            target_type="evidence_file",
+            target_id=evidence_file.id,
+            investigation_id=investigation_id,
+            outcome="success" if evidence_file.parse_status == "parsed" else "failed",
+            details={
+                "sha256": sha256,
+                "file_type": evidence_file.file_type,
+                "events_created": events_created,
+                "duplicate_of": prior_dup_id,
+            },
+        )
         db.commit()
     except Exception:
         # Catastrophic failure past this point (e.g. entity extraction
@@ -205,6 +236,8 @@ def ingest_evidence_file(
         # must not mask the original error.
         db.rollback()
         try:
+            if os.path.exists(stored_path):
+                os.chmod(stored_path, 0o600)
             os.remove(stored_path)
         except OSError:
             pass

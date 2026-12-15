@@ -8,6 +8,11 @@ class InvestigationBase(BaseModel):
     host: str | None = Field(default=None, max_length=255)
     analyst: str | None = Field(default=None, max_length=255)
     description: str | None = Field(default=None, max_length=2000)
+    incident_start: datetime | None = None
+    incident_end: datetime | None = None
+    timezone: str | None = Field(default=None, max_length=64)
+    investigation_question: str | None = Field(default=None, max_length=1000)
+    tags: list[str] = Field(default_factory=list)
 
 
 class InvestigationCreate(InvestigationBase):
@@ -33,6 +38,11 @@ class InvestigationUpdate(BaseModel):
         default=None,
         description="One of: New, Investigating, Contained, Resolved",
     )
+    incident_start: datetime | None = None
+    incident_end: datetime | None = None
+    timezone: str | None = Field(default=None, max_length=64)
+    investigation_question: str | None = Field(default=None, max_length=1000)
+    tags: list[str] | None = None
 
 
 class InvestigationOut(InvestigationBase):

@@ -203,3 +203,101 @@ export interface RetrievalSearchResponse {
   degraded: boolean;
   empty_reason: string | null;
 }
+
+// ---- GraphRAG Context (Phase 2 Module 8) ----
+export interface GraphRAGContextRequest {
+  query: string;
+  top_k?: number;
+  min_score?: number;
+  graph_max_depth?: number;
+}
+
+export interface GraphRAGEntityItem {
+  id: string;
+  entity_type: string;
+  name: string;
+  first_seen: string | null;
+  last_seen: string | null;
+  risk_score: number;
+  max_severity: Severity;
+  event_count: number;
+  roles: string[];
+  min_path_length: number | null;
+  source_event_ids: string[];
+}
+
+export interface GraphRAGRelationshipItem {
+  id: string;
+  relationship_type: string;
+  source_entity: EntityRef;
+  target_entity: EntityRef;
+  source_event_id: string | null;
+  timestamp: string | null;
+  confidence: number;
+  source: string | null;
+}
+
+export interface GraphRAGProvenanceItem {
+  source_type: string;
+  source_id: string;
+  event_id: string | null;
+  raw_event_id: string | null;
+  relationship_id: string | null;
+  evidence_id: string;
+  evidence_filename: string;
+  evidence_sha256: string;
+  evidence_download_path: string;
+  vector_document_id: string | null;
+}
+
+export interface GraphRAGTimelineEvent {
+  id: string;
+  timestamp: string | null;
+  event_type: string | null;
+  host: string | null;
+  user: string | null;
+  process_name: string | null;
+  parent_process: string | null;
+  command_line: string | null;
+  file_path: string | null;
+  source_ip: string | null;
+  destination_ip: string | null;
+  severity: Severity;
+  risk_score: number;
+  matched_rules: string[];
+  source_file: string | null;
+  raw_event_id: string | null;
+  evidence_id: string | null;
+  result_ids: string[];
+}
+
+export interface GraphRAGContext {
+  query: string;
+  investigation_id: string;
+  investigation: { id: string; case_id: string; case_name: string; status: string; risk_level: string };
+  evidence: HybridResult[];
+  evidence_sources: {
+    id: string;
+    sha256: string;
+    original_filename: string;
+    file_type: string;
+    size_bytes: number;
+    download_path: string;
+    event_ids: string[];
+    result_ids: string[];
+  }[];
+  entities: GraphRAGEntityItem[];
+  relationships: GraphRAGRelationshipItem[];
+  timeline: GraphRAGTimelineEvent[];
+  attack_paths: import("./index").AttackPathOut[];
+  provenance: GraphRAGProvenanceItem[];
+  source_ids: Record<string, string[]>;
+  retrieval_metadata: {
+    degraded: boolean;
+    empty_reason: string | null;
+    hybrid: { formula: string; note: string };
+    semantic: SemanticLegInfo;
+    graph: GraphLegInfo;
+  };
+  grounded: boolean;
+}
